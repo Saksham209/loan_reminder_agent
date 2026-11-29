@@ -1,0 +1,11 @@
+borrower_id,name,dob,loan_type,emi_amount,due_in_days,preferred_language
+B001,Aarav Mehta,1990-07-14,personal loan,8450,5,English
+B002,Sunita Rao,1985-11-02,two-wheeler loan,2890,3,Hindi
+B003,Imran Qureshi,1993-04-23,car loan,14200,-7,Hindi
+B004,Neha Kulkarni,1996-01-30,education loan,6750,-12,English
+B005,Rajesh Iyer,1978-09-09,home loan,32600,7,English
+B006,Kavita Nair,1989-06-18,consumer durable loan,1999,0,Hindi
+B007,Harpreet Singh,1982-12-05,business loan,21350,-22,Hindi
+B008,Anjali Das,1999-03-27,personal loan,5600,-41,English
+B009,Mohit Verma,1975-08-16,two-wheeler loan,3150,2,Hindi
+B010,Fatima Sheikh,1987-02-11,car loan,11875,-3,English

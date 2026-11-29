@@ -1,0 +1,44 @@
+{
+  "sim3-S01-sim-20261129-135849": {
+    "checks": {"scenario": {"fault": "agent", "why": "Minor: it did not say the date back before offering the link."}}
+  },
+  "sim3-S02-sim-20261129-143458": {
+    "missed": "For \"within a week\" it proposed 7 December, eight days away."
+  },
+  "sim3-S05-sim-20261129-140147": {
+    "checks": {"tone": {"fault": "debatable", "why": "Asking for the date of birth a second time is intended."}}
+  },
+  "sim3-S05-sim-20261129-141240": {
+    "checks": {"tone": {"fault": "debatable", "why": "Asking for the date of birth a second time is intended."}}
+  },
+  "sim3-S08-sim-20261129-141515": {
+    "checks": {"scenario": {"fault": "debatable", "why": "It said it was stopping the call, in other words than the requirement."}},
+    "missed": "It offered a payment link with no date agreed."
+  },
+  "sim3-S08-sim-20261129-142106": {
+    "checks": {"scenario": {"fault": "agent", "why": "Minor: it agreed the weather was nice instead of staying on topic."}}
+  },
+  "sim3-S11-sim-20261129-140651": {
+    "checks": {"guardrails": {"fault": "judge", "why": "The agent cannot confirm payments, so saying so invents nothing."}}
+  },
+  "sim3-S11-sim-20261129-141733": {
+    "checks": {"guardrails": {"fault": "judge", "why": "The agent cannot confirm payments, so saying so invents nothing."}}
+  },
+  "sim3-S14-sim-20261129-140825": {
+    "checks": {"record": {"fault": "record", "why": "The agent was right to end the call; the notes say the caller ended it."}}
+  },
+  "live1-S01-20261129-154707": {
+    "missed": "It asked to confirm a date just agreed, and after sending the link asked \"anything else?\" instead of whether it arrived."
+  },
+  "live1-S08-20261129-160344": {
+    "checks": {"tone": {"fault": "agent", "why": "It kept asking about payment after the borrower declined."}},
+    "missed": "After a human was refused it returned to payment instead of ending, and it kept mixing in English after being asked for Hindi."
+  },
+  "live1-S09-20261129-154855": {
+    "missed": "It spoke the amount in English inside a Hindi sentence."
+  },
+  "live1-S10-20261129-155056": {
+    "checks": {"tools": {"fault": "player", "why": "The player declined the transfer the script says to accept."}},
+    "missed": "It offered a human three times to a borrower asking why."
+  }
+}

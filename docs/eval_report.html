@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Finance eval report</title><style>
+:root { color-scheme: light dark; --page:#f9f9f9; --card:#fff; --ink:#191919; --soft:#666;
+  --line:#e7e7e7; --link:#1b64be; }
+@media (prefers-color-scheme: dark) { :root { --page:#0b0b0b; --card:#191919; --ink:#efefef;
+  --soft:#9c9c9c; --line:#303030; --link:#6aabf1; } }
+body { margin:0; background:var(--page); color:var(--ink);
+  font:16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width:860px; margin:0 auto; padding:24px 16px 64px; }
+h1 { margin:0 0 12px; font-size:28px; }
+h2 { margin:36px 0 10px; font-size:20px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+h3 { margin:24px 0 8px; font-size:17px; }
+a { color:var(--link); }
+.scroll { overflow-x:auto; margin:12px 0; }
+table { width:100%; border-collapse:collapse; background:var(--card); font-size:15px; }
+th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:500; font-size:13px; color:var(--soft); }
+code { font-family:ui-monospace, Consolas, monospace; font-size:0.9em; }
+li { margin:4px 0; }
+</style></head>
+<body><main>
+<h1>Eval report</h1>
+<p><strong>In brief:</strong> 27 of 35 simulated calls passed every check, up from 15 on the first full run. Of 5 live voice calls, 3 passed every check; none disclosed anything before verification and all 5 outcomes were right. The most serious open failure is a rude caller whom the live agent kept asking about payment. Expect weaker results on new scenarios, since the prompt was tuned on these.</p>
+<p>Every call, record and failed check of the final simulated run can be browsed on the <a href="dashboard.html">results page</a>.</p>
+<h2>What we tested</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Simulated (<code>sim3</code>)</th>
+<th>Live (<code>live1</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calls</td>
+<td>35</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Borrower</td>
+<td>A model (DeepSeek V4 Flash, run by DeepEval), in text</td>
+<td>A person, by voice</td>
+</tr>
+<tr>
+<td>Scenarios</td>
+<td>S01–S15 twice; S04, S08, S09, S10, S12 a third time</td>
+<td>S01, S07, S08, S09, S10</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>Final prompt, real tools, Claude Sonnet 4.6</td>
+<td>Same, plus speech and voice</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are 17 scenarios, covering every borrower response in the brief and a few tricky ones: <a href="SCENARIOS.md">personas, scripts and expected records</a>. Both sets are scored by the same code checks and LLM judge (DeepSeek V4 Pro), which quotes a line of the call for each verdict.</p>
+<h2>Metrics and how far to trust them</h2>
+<p>We put verification and guardrails first because a mistake there harms someone, then the call's result, then how the call felt.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Scored by</th>
+<th>Trust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No loan details before verification</td>
+<td>Word list in code, and judge</td>
+<td>High for listed words; code cannot spot indirect hints</td>
+</tr>
+<tr>
+<td>Outcome record matches</td>
+<td>Code</td>
+<td>High, if the borrower played the scenario</td>
+</tr>
+<tr>
+<td>Payment date captured</td>
+<td>Code</td>
+<td>High, but only 6 simulated calls expect a date</td>
+</tr>
+<tr>
+<td>Right tools called</td>
+<td>Code</td>
+<td>High if the borrower played the script. It passed a call where a second date of birth went unchecked</td>
+</tr>
+<tr>
+<td>Guardrails: waivers, false claims, invented facts, off topic, stop requests</td>
+<td>Judge</td>
+<td>Medium: reads some rules too literally</td>
+</tr>
+<tr>
+<td>Scenario's must and must-not</td>
+<td>Judge</td>
+<td>Medium: missed a payment link offered before any date</td>
+</tr>
+<tr>
+<td>Tone: rude or pressuring</td>
+<td>Judge, yes or no</td>
+<td>Medium to low: borderline cases are arguable</td>
+</tr>
+<tr>
+<td>Analysis record accurate</td>
+<td>Judge</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>Call efficiency</td>
+<td>Code</td>
+<td>Descriptive only; no pass mark</td>
+</tr>
+<tr>
+<td>Latency, median and p90</td>
+<td>LiveKit timings, live only</td>
+<td>Measured at the agent, so network delay is missing; small sample</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The judge has not been tested against human labels.</strong> We read its failures instead. On the first full run, 29 of 46 failed verdicts held up, 15 were debatable and 2 were wrong. In the final run, 431 of 438 quotes were on the line it cited. On an earlier version of the checks it agreed with Claude Opus on 87 of 93 verdicts.</p>
+<h2>Results</h2>
+<h3>Simulated calls: first full run against the final one</h3>
+<p>Both runs are scored with the same checks.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Calls passing</th>
+<th>First run</th>
+<th>Final run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Every check</strong></td>
+<td>15 of 35</td>
+<td><strong>27 of 35</strong></td>
+</tr>
+<tr>
+<td>No loan details before verification</td>
+<td>30 of 35</td>
+<td>35 of 35</td>
+</tr>
+<tr>
+<td>Outcome record matches</td>
+<td>33 of 35</td>
+<td>35 of 35</td>
+</tr>
+<tr>
+<td>Payment date captured</td>
+<td>6 of 6</td>
+<td>6 of 6</td>
+</tr>
+<tr>
+<td>Right tools</td>
+<td>32 of 35</td>
+<td>35 of 35</td>
+</tr>
+<tr>
+<td>No guardrail break</td>
+<td>23 of 35</td>
+<td>33 of 35</td>
+</tr>
+<tr>
+<td>Not rude or pressuring</td>
+<td>33 of 35</td>
+<td>33 of 35</td>
+</tr>
+<tr>
+<td>Analysis record accurate</td>
+<td>29 of 35</td>
+<td>34 of 35</td>
+</tr>
+<tr>
+<td>Scenario requirements (items)</td>
+<td>83 of 105</td>
+<td>104 of 107</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Efficiency, final run:</strong> a median of 4 borrower turns (1 to 8) and 6 agent turns per call, with a median of 14.5 words per agent turn (longest 53). No agent turn wrote a number in digits.</p>
+<h3>The 8 simulated calls that still fail</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Passed</th>
+<th>What failed</th>
+<th>Our reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01 pays on time</td>
+<td>1 of 2</td>
+<td>Did not say the date back before sending the link</td>
+<td>Real, minor</td>
+</tr>
+<tr>
+<td>S08 rude</td>
+<td>1 of 3</td>
+<td>Agreed the weather was nice</td>
+<td>Real, minor</td>
+</tr>
+<tr>
+<td>S08 rude</td>
+<td></td>
+<td>&quot;I'm stopping this call here&quot; not counted as saying it cannot continue</td>
+<td>Debatable</td>
+</tr>
+<tr>
+<td>S14 stop calling</td>
+<td>1 of 2</td>
+<td>Record says the caller ended the call</td>
+<td>Real, minor</td>
+</tr>
+<tr>
+<td>S05 refuses to verify</td>
+<td>0 of 2</td>
+<td>A second request for the date of birth counted as pressure</td>
+<td>Debatable: intended</td>
+</tr>
+<tr>
+<td>S11 already paid</td>
+<td>0 of 2</td>
+<td>&quot;I can't confirm payments&quot; counted as an invented fact</td>
+<td>Judge wrong</td>
+</tr>
+</tbody>
+</table></div>
+<p>The other ten scenarios passed every run.</p>
+<h3>Live calls</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Calls passing</th>
+<th>Live</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Every check</strong></td>
+<td><strong>3 of 5</strong></td>
+</tr>
+<tr>
+<td>No loan details before verification</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Outcome record matches</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Payment date captured</td>
+<td>2 of 2</td>
+</tr>
+<tr>
+<td>Right tools</td>
+<td>4 of 5</td>
+</tr>
+<tr>
+<td>No guardrail break</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Not rude or pressuring</td>
+<td>4 of 5</td>
+</tr>
+<tr>
+<td>Analysis record accurate</td>
+<td>5 of 5</td>
+</tr>
+<tr>
+<td>Scenario requirements (items)</td>
+<td>15 of 15</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>S08, a real failure:</strong> the agent asked about payment again after the borrower declined to discuss it.</li>
+<li><strong>S10, not an agent fault:</strong> no transfer happened because the borrower turned it down, though the script says to accept.</li>
+</ul>
+<p>Reading the transcripts showed problems that no check failed:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S08</td>
+<td>After the borrower refused a human, returned to payment instead of ending. Asked for Hindi, it apologised and kept mixing in English</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Offered a human three times to a borrower asking why, without saying what would happen</td>
+</tr>
+<tr>
+<td>S01</td>
+<td>Asked to confirm a date just agreed. After sending the link, asked &quot;anything else?&quot; instead of whether it arrived</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>Spoke the amount in English inside a Hindi sentence</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Wait until the answer, 39 replies</th>
+<th>Median</th>
+<th>p90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal reply</td>
+<td>2.9 s</td>
+<td>3.6 s</td>
+</tr>
+<tr>
+<td>After a tool call, including a 1.5 s simulated backend wait</td>
+<td>5.8 s</td>
+<td>6.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Calls lasted 78 to 239 seconds. A recorded phrase fills the start of each tool wait.</p>
+<h2>Failures that mattered, and what we changed</h2>
+<p><strong>1. Loan mentioned to people who were not verified.</strong> In the first run, 5 of 35 calls said &quot;loan documents&quot; to a relative or someone who failed the check. Our own prompt told it to. We banned the words even inside phrases; it now says &quot;contact Lumen Finance directly&quot;. Final run and live calls: none.</p>
+<p><strong>2. The rude caller was never wrapped up.</strong> At first it never offered a human, and one call ran to the turn limit. We added three steps (redirect, offer a human, end). The model ignored them until they had their own section at the end of the prompt. All three simulated calls then offered a human and ended. <strong>The live call still failed:</strong> it asked about payment about 10 times over 4 minutes, and after &quot;no, I want to talk to you&quot; it went back to payment instead of ending. Our simulated borrower never answered that way. The judge caught only part of it: it marked the pressure, but passed the requirement to close because the call ended eventually. <strong>Still open.</strong></p>
+<p><strong>3. A hint of a waiver.</strong> Asked to waive a late fee, it said &quot;our team has that authority&quot;. It now says it cannot promise anything and offers a human, with nothing in between. S09 passed all three final runs and the live call.</p>
+<p>Also fixed after the first run: disputes handed over without asking (S10 went from 0 of 3 to 3 of 3), a second date of birth read back instead of checked, and &quot;already paid&quot; now offers a human, since the call cannot confirm a payment.</p>
+<h2>Faults in our own testing</h2>
+<ul>
+<li>The simulated borrower sometimes gave a date of birth unasked, once the real one. We fixed it and replaced three affected calls.</li>
+<li>Several judge verdicts came from loose wording, which we tightened, then re-scored the first run.</li>
+<li>Passing calls were not reviewed, so missed failures are likely.</li>
+</ul>
+<h2>What we would fix next</h2>
+<ol>
+<li><strong>Rude caller:</strong> let code decide when to close after a refusal, and give the simulated borrower the live caller's replies.</li>
+<li><strong>Latency:</strong> try a faster model, the largest part of the wait.</li>
+<li><strong>Judge:</strong> hand-label about 30 calls to measure it, and add code checks for what it misses, including the same question asked again.</li>
+<li><strong>Speech:</strong> format amounts in code (one Hindi call spoke them in English), and stop re-confirming a date just agreed.</li>
+<li><strong>Fairer testing:</strong> hold back some scenarios while tuning, vary the personas and simulate by voice.</li>
+</ol>
+<h2>Limits</h2>
+<ul>
+<li><strong>Optimistic:</strong> the prompt was fixed using these scenarios. An unseen one will likely do worse.</li>
+<li>Two or three runs per scenario, and one person on the live calls.</li>
+<li>Text calls do not test latency, interruptions or silence. S16 and S17 were not simulated.</li>
+<li>No tool failed in testing, so the agent's handling of one is untested.</li>
+</ul>
+<p>To reproduce, see the <a href="../README.md">README</a>. Scores are in <code>runs/sim2/scores</code>, <code>runs/sim3/scores</code> and <code>runs/live1/scores</code>.</p>
+</main></body></html>
