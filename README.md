@@ -212,9 +212,9 @@ The trade-off we measured: we started with Deepgram for speech-to-text, which so
 
 ## Known limits
 
+- **With more time,** we would try a faster model to cut the wait, close rude or evasive calls in code instead of relying on the prompt, format spoken amounts and dates in code, and test by voice on scenarios the prompt was never tuned on.
 - The payment link and human handoff are mocks. Nobody joins the call.
 - In a live call with a rude borrower, the agent kept asking about payment after they refused a human.
 - Handling a failed tool is only a prompt rule. No tool failed in testing, so it is untested.
 - Voicemail detection and code-formatted spoken numbers are not built.
 - The greeting does not announce that the agent is automated; it says so if asked.
-- The judge has not been checked against human labels.
