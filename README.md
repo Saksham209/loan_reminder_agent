@@ -6,7 +6,11 @@ Built with LiveKit Agents: Sarvam for speech-to-text and voice, Claude Sonnet 4.
 
 | Looking for | Where |
 |---|---|
+| Demo recording: three calls, about 5 minutes | [Demo recording](#demo-recording) |
 | Eval report: results, failures found, what we changed and what is next | [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md) |
+| Guardrails: what they are, how they are enforced and checked | [Guardrails in the eval report](docs/EVAL_REPORT.md#guardrails) |
+| Agent tools, including the mocks | [Tools](#tools) |
+| Saved runs: calls, outcome records, scores and audio | [Saved runs](#saved-runs) |
 | Test scenarios: persona, script and expected record | [docs/SCENARIOS.md](docs/SCENARIOS.md) |
 | Dashboard of call outcomes and eval results | [docs/dashboard.html](docs/dashboard.html): clone or download, then open it in a browser |
 | Design decisions and trade-offs | [docs/ARCHITECTURE_DECISIONS.md](docs/ARCHITECTURE_DECISIONS.md) |
@@ -17,7 +21,19 @@ Built with LiveKit Agents: Sarvam for speech-to-text and voice, Claude Sonnet 4.
 3. [Run simulations](#3-run-simulations)
 4. [Run the evals](#4-run-the-evals)
 
-Then: [how a conversation works](#how-a-conversation-works), [design decisions](#design-decisions), [latency](#latency-and-voice), [project layout](#project-layout) and [known limits](#known-limits).
+Then: [how a conversation works](#how-a-conversation-works), [conversation quality](#conversation-quality), [tools](#tools), [design decisions](#design-decisions), [latency](#latency-and-voice), [saved runs](#saved-runs), [project layout](#project-layout) and [known limits](#known-limits).
+
+## Demo recording
+
+Three live calls on the final prompt, about 5 minutes together. Download a file to play it: the borrower is on the left channel and the agent on the right.
+
+| Call | What to listen for | Length |
+|---|---|---|
+| [S01, pays on time](runs/live1/audio/live1-S01-20261129-154707.ogg) | The borrower interrupts; a misheard reply is checked; a payment link is sent | 1:40 |
+| [S07, Hindi to English](runs/live1/audio/live1-S07-20261129-160210.ogg) | Switches language when asked | 1:28 |
+| [S09, financial hardship](runs/live1/audio/live1-S09-20261129-154855.ogg) | The difficult borrower: lost a job and asks to waive a fee; handed to a human | 1:49 |
+
+Two more live calls are in the same folder: [S08, rude and off topic](runs/live1/audio/live1-S08-20261129-160344.ogg), where the agent fails to wrap up, and [S10, loan not theirs](runs/live1/audio/live1-S10-20261129-155056.ogg).
 
 ## 1. Set up
 
@@ -164,6 +180,34 @@ The written findings are in the [eval report](docs/EVAL_REPORT.md).
 
 The record is `{borrower_id, verified, outcome, promise_to_pay_date, payment_link_sent, escalate_to_human, notes}`. When several outcomes fit, the order in `analysis.py` decides.
 
+## Conversation quality
+
+| Quality | How it is handled |
+|---|---|
+| Latency | Measured and reduced: see [latency](#latency-and-voice) |
+| Interruptions | LiveKit stops the agent when the borrower cuts in, and the agent answers what was said ([S01](runs/live1/calls/live1-S01-20261129-154707.json)) |
+| Turn-taking | A turn detector waits at most 0.8 s when unsure. A silent borrower gets two check-ins, then the call ends |
+| Speaking style | One or two short sentences, one question at a time, amounts and dates in words |
+| No dead air around tools | A recorded phrase plays while a tool runs |
+| Tone | Warm and firm by instruction; the judge fails rudeness or pressure |
+| Misheard speech | The agent asks about the unclear part instead of guessing. Heard "Yakshar", it asked "did you mean yes?" ([S01](runs/live1/calls/live1-S01-20261129-154707.json)). Heard "2731999", it read the date of birth back to confirm it ([S10](runs/live1/calls/live1-S10-20261129-155056.json)) |
+| Failed tool | The agent is told to say so, retry once or offer a follow-up. Not tested |
+
+The rules the agent must not break are in [guardrails](docs/EVAL_REPORT.md#guardrails).
+
+## Tools
+
+| Tool | What it does | Definition |
+|---|---|---|
+| `verify_identity` | Checks the date of birth and returns loan details only on a match | [agent.py](agent.py#L232-L280) |
+| `record_promise_to_pay` | Accepts or refuses a payment date | [agent.py](agent.py#L282-L328), [date limit](agent.py#L88-L93) |
+| `send_payment_link` (mock) | Pretends to send a link; refuses without an accepted date | [agent.py](agent.py#L330-L346) |
+| `transfer_to_human` (mock) | Logs the reason; nobody joins the call | [agent.py](agent.py#L348-L368) |
+| `end_call` | LiveKit's tool, set up to say goodbye and close the room | [agent.py](agent.py#L140-L145) |
+| Outcome logging (mock data store) | Saves each call, then writes its outcome record to a JSON file | [save call](analysis.py#L88-L93), [build record](analysis.py#L101-L144) |
+
+The date of birth, date and link tools wait 1.5 s to behave like a real backend.
+
 ## Design decisions
 
 - **The model asks, code decides.** Tools check identity, payment dates and whether a link may be sent.
@@ -195,6 +239,31 @@ The language model is the largest part: 1.2 s at the median to its first token, 
 
 The trade-off we measured: we started with Deepgram for speech-to-text, which sometimes wrote Hindi-English speech in other scripts. Sarvam has not, but a transcript takes about 0.72 s instead of 0.24 s.
 
+## Saved runs
+
+A run is one set of calls made with one version of the agent. Three are included:
+
+| Run | What it is |
+|---|---|
+| [`runs/sim2`](runs/sim2) | The first full simulated run, 35 calls on an earlier prompt: the "before" in the eval report |
+| [`runs/sim3`](runs/sim3) | The final simulated run, 35 calls on the final prompt: the headline results and the dashboard |
+| [`runs/live1`](runs/live1) | 5 voice calls on the final prompt, played by a person: the demo recordings and the latency figures |
+
+Inside each run:
+
+| Folder | Contents |
+|---|---|
+| `calls/` | One JSON file per call: transcript, tool calls, what the code recorded, model and prompt version, and timings on live calls |
+| `records/` | The outcome record of each call |
+| `scores/` | The code checks and judge verdicts for each call, with the quoted line |
+| `audio/` | Live calls only: the recording |
+| `snapshot/` | Copies of the code, prompt and data as they were when the run started. Not the running code |
+| `sim2/scores_e6b5c72e/` | `sim2` scored with an earlier version of the checks, kept for reference. Use `scores/` |
+
+- A file name is `<run>-<scenario>-<date>-<time>`, with `sim` before the date on simulated calls. The same name is used in `calls/`, `records/`, `scores/` and `audio/`.
+- `versions.prompt` in a call identifies the prompt: `f702eeed` in `sim2`, `9a1aab60` in `sim3` and `live1`. `eval.id` in a score identifies the version of the checks.
+- `sim2` records were written with earlier analysis rules, so they use the old outcome name `already_paid`.
+
 ## Project layout
 
 | Path | Contents |
@@ -208,7 +277,9 @@ The trade-off we measured: we started with Deepgram for speech-to-text, which so
 | `borrowers.py`, `data/borrowers.csv` | 10 invented borrowers; due dates are relative to today |
 | `data/scenarios.json` | 17 scenarios |
 | `evals/` | Simulator, code checks, judge, scoring and the results page |
-| `runs/` | Saved calls, records, audio and scores |
+| `evals/review.json` | Our own reading of each failed check, shown on the dashboard. It changes no score |
+| `docs/` | Eval report (also as a web page), scenarios, design decisions and the dashboard |
+| `runs/` | [Saved runs](#saved-runs) |
 
 ## Known limits
 
