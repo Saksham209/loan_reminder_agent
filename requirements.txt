@@ -1,0 +1,16 @@
+## env vars
+python-dotenv
+
+## voice to voice agent
+livekit-agents
+livekit-plugins-openai
+livekit-plugins-anthropic
+livekit-plugins-sarvam
+livekit-plugins-deepgram
+livekit-plugins-silero
+
+## simulated borrower, call analysis and eval judge (DeepInfra, OpenAI-style API)
+openai
+
+##evals
+deepeval
