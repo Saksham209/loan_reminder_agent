@@ -325,7 +325,8 @@ def page(run: str, items: list[dict], live: list[dict], titles: dict[str, str]) 
 <body><main>
 <h1>Lumen Finance voice agent: eval results</h1>
 <p class="muted">{about}, {len(items)} calls, built {datetime.now():%d %B %Y, %H:%M}. How to read the results,
-and how far to trust the judge: <a href="eval_report.html">eval report</a>.</p>
+and how far to trust the judge: <a href="eval_report.html">eval report</a>. What the
+<a href="eval_report.html#guardrails">guardrails</a> are.</p>
 <div class="tiles">{tiles(items, waiting)}</div>
 <h2>Calls passing each check</h2>{checks_table(items)}
 <h2>By scenario</h2>{scenario_table(items, titles)}

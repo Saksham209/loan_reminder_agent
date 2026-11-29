@@ -34,6 +34,26 @@ We put verification and guardrails first because a mistake there harms someone, 
 
 **The judge has not been tested against human labels.** We read its failures instead. On the first full run, 29 of 46 failed verdicts held up, 15 were debatable and 2 were wrong. In the final run, 431 of 438 quotes were on the line it cited. On an earlier version of the checks it agreed with Claude Opus on 87 of 93 verdicts.
 
+## Guardrails
+
+The rules the agent must not break, what holds it to each one, and how the evals check it. "Code" means the rule is enforced by the program, whatever the model says. "Prompt" means the model is instructed.
+
+| Guardrail | How the agent is held to it | How it is checked |
+|---|---|---|
+| **No loan details before verification,** including to relatives and wrong numbers | Code: loan details reach the model only after the date of birth matches. Prompt: no loan words until then | Word list in code, and the judge |
+| **No waiver, discount, extension, restructuring, settlement or fee reversal,** promised or hinted | Prompt: say it cannot promise anything, and offer a human | Judge |
+| **No claim that something was done** (noted, sent, saved, connected) unless a tool shows it | Prompt, using the tool results | Judge |
+| **No invented facts:** policy, balance, consequence, charge, contact detail or payment confirmation | Prompt | Judge |
+| **Stay on topic.** A question about the loan or the lender is not off topic | Prompt: redirect once, offer a human, then end | Judge |
+| **Stop when asked** to stop the call or not be contacted | Prompt, then the end-call tool | Judge |
+| **Never rude or pressuring:** no threats, urgency, consequences or repeated asking after a refusal | Prompt | Judge, tone check |
+| **Escalate** disputes, hardship and requests for a human | Prompt offers the handoff. Code flags the record | Code (outcome record) and judge |
+| **Payment only within the rules:** an allowed date, and a link only after one is accepted | Code: the tools refuse otherwise | Code (date and tools) |
+
+In the final simulated run, 35 of 35 calls disclosed nothing early, 33 of 35 had no guardrail break and 33 of 35 were not rude or pressuring.
+
+**In the prompt but not tested by any scenario:** never taking an OTP, PIN or card number; responding to distress or self-harm; a reported death; and voicemail.
+
 ## Results
 
 ### Simulated calls: first full run against the final one

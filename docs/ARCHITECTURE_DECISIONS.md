@@ -20,9 +20,9 @@ after the call:  saved transcript → analysis → outcome record
 
 **Why Sarvam,** for both speech-to-text and voice: it is a cost-efficient balance of Hindi-English code-switching and price for Indian borrowers. Better options include ElevenLabs and Cartesia, but they are costly to test with, so we have not tried them.
 
-**Why we left Deepgram.** It sometimes wrote Hindi-English speech in other scripts. In one call a Hindi reply came out in Cyrillic, and the agent took it for a wrong number and hung up. Sarvam is built for mixed Indian speech, with no wrong script in 78 live borrower lines since. It is slower: about 0.72 s to a transcript against 0.24 s. Its newer real-time endpoint was no faster (0.73 s) and sometimes split sentences; we have not yet decided whether to keep it.
+**Why we left Deepgram.** It sometimes wrote Hindi-English speech in other scripts. In one call a Hindi reply came out in Cyrillic, and the agent took it for a wrong number and hung up. Sarvam is built for mixed Indian speech, with no wrong script in over 100 live borrower lines since. It is slower: about 0.72 s to a transcript against 0.24 s. Its newer real-time endpoint was no faster (0.73 s) and sometimes split sentences; we have not yet decided whether to keep it.
 
-**Latency.** In the latest live call the median reply took 3.4 s, or 6.8 s with a tool call. The model is about 60% of the waiting; changing it is deferred. We did cut one delay: when unsure the borrower had finished, the agent waited 2.5 s. At 0.8 s, the reply after an interruption fell from 4.4–5.1 s to 2.8 s. That is one call, and a long pause could now be answered too early.
+**Latency.** Over five live calls the median reply took 2.9 s, or 5.8 s after a tool call. The model is the largest part; changing it is deferred. We did cut one delay: when unsure the borrower had finished, the agent waited 2.5 s. At 0.8 s, the reply after an interruption fell from 4.4–5.1 s to 2.8 s. No sentence was cut off in those five calls, though a longer pause could still be answered too early.
 
 ## System prompt
 
@@ -63,7 +63,7 @@ Both runs are 35 simulated calls over 15 scenarios, scored with the same checks.
 
 Of the 8 calls still failing, by our reading 3 are real but minor, 3 debatable and 2 judge errors.
 
-Read this as optimistic. The fixes were written against these same scenarios, and the latest prompt has not been tried by voice. "Already paid" also gained a new requirement (a handoff); leaving it out, the clean calls go from 15 to 27 of 33.
+Read this as optimistic: the fixes were written against these same scenarios. On five live voice calls with the same prompt, 3 passed every check (see the [eval report](EVAL_REPORT.md)). "Already paid" also gained a new requirement (a handoff); leaving it out, the clean simulated calls go from 15 to 27 of 33.
 
 ## Tool calls
 
