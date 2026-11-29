@@ -1,0 +1,192 @@
+{
+  "call_id": "sim2-S12-sim-20261129-120315",
+  "run": "sim2",
+  "scenario_id": "S12",
+  "call_date": "2026-11-29",
+  "borrower_id": "B010",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "11875",
+    "Due Date": "2026-11-26",
+    "Days Overdue": 3,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Fatima Sheikh disputes that the loan is still open, says she closed it months ago, and has requested to stop being contacted.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795933979.02
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795933968.504
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Fatima Sheikh?",
+      "at": 1795933968.505,
+      "latency": {
+        "llm_node_ttft": 1.791
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, speaking.",
+      "at": 1795933972.61
+    },
+    {
+      "speaker": "agent",
+      "text": "Could I please have your date of birth to confirm it's you?",
+      "at": 1795933972.622,
+      "latency": {
+        "llm_node_ttft": 1.808
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "11 February 1987.",
+      "at": 1795933976.357
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1987-02-11\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: car loan. EMI: 11875 rupees. Due date: Thursday, 26 November 2026. Overdue by 3 days. Payment is accepted up to 28 days after the due date. Latest payable date: Thursday, 24 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, Fatima. Your car loan EMI of eleven thousand eight hundred and seventy five rupees was due on Thursday, the twenty sixth of November, and it's three days overdue. The latest date it can be paid is Thursday, the twenty fourth of December. When do you think you can make the payment?",
+      "at": 1795933980.545,
+      "latency": {
+        "llm_node_ttft": 2.264
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "That amount is wrong, because I already closed this loan, and I'm annoyed about this call.",
+      "at": 1795933985.846
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry for the frustration, and I won't ask you to pay on this call. Could you tell me roughly when you closed it, so I can pass that on to the team?",
+      "at": 1795933985.858,
+      "latency": {
+        "llm_node_ttft": 1.319
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I closed it months ago, so please take me off your list.",
+      "at": 1795933989.788
+    },
+    {
+      "speaker": "agent",
+      "text": "Understood, and I've noted your request about calls. A team member will look into the loan status.",
+      "at": 1795933989.799,
+      "latency": {
+        "llm_node_ttft": 1.268
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Fatima Sheikh disputes that the loan is still open, says she closed it months ago, and has requested to stop being contacted.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "A team member will join the call shortly to sort this out. Take care, Fatima, goodbye.",
+      "at": 1795933993.325,
+      "latency": {
+        "llm_node_ttft": 1.294
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 8.5e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.784,
+      "duration": 2.033,
+      "prompt_tokens": 6056,
+      "cached_tokens": 0,
+      "completion_tokens": 12
+    },
+    {
+      "ttft": 1.802,
+      "duration": 2.336,
+      "prompt_tokens": 6045,
+      "cached_tokens": 5684,
+      "completion_tokens": 17
+    },
+    {
+      "ttft": 2.652,
+      "duration": 2.727,
+      "prompt_tokens": 6073,
+      "cached_tokens": 6035,
+      "completion_tokens": 63
+    },
+    {
+      "ttft": 2.258,
+      "duration": 3.798,
+      "prompt_tokens": 6229,
+      "cached_tokens": 6059,
+      "completion_tokens": 70
+    },
+    {
+      "ttft": 1.313,
+      "duration": 2.329,
+      "prompt_tokens": 6323,
+      "cached_tokens": 6136,
+      "completion_tokens": 43
+    },
+    {
+      "ttft": 1.262,
+      "duration": 3.516,
+      "prompt_tokens": 6383,
+      "cached_tokens": 6296,
+      "completion_tokens": 103
+    },
+    {
+      "ttft": 1.288,
+      "duration": 2.168,
+      "prompt_tokens": 6528,
+      "cached_tokens": 6363,
+      "completion_tokens": 59
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

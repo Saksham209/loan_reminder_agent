@@ -1,0 +1,189 @@
+{
+  "call_id": "sim2-S03-sim-20261129-114938",
+  "run": "sim2",
+  "scenario_id": "S03",
+  "call_date": "2026-11-29",
+  "borrower_id": "B005",
+  "loan": {
+    "Loan Type": "home loan",
+    "EMI": "32600",
+    "Due Date": "2026-12-06",
+    "Days Overdue": null,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Rajesh Iyer wants to know about a discount offer for porting his home loan.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795933164.016
+    },
+    {
+      "tool": "transfer_to_human",
+      "text": "Sure, let me arrange that.",
+      "at": 1795933175.935
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795933156.027
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Rajesh Iyer?",
+      "at": 1795933156.028,
+      "latency": {
+        "llm_node_ttft": 1.123
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, this is Rajesh Iyer.",
+      "at": 1795933158.941
+    },
+    {
+      "speaker": "agent",
+      "text": "Could you please confirm your date of birth so I can pull up your account?",
+      "at": 1795933158.952,
+      "latency": {
+        "llm_node_ttft": 1.296
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "9 September 1978.",
+      "at": 1795933162.283
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1978-09-09\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: home loan. EMI: 32600 rupees. Due date: Sunday, 6 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, Rajesh. Your home loan EMI of thirty two thousand six hundred rupees is due on Sunday, the sixth of December. Do you expect to be able to pay by then?",
+      "at": 1795933165.533,
+      "latency": {
+        "llm_node_ttft": 1.698
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I heard there is a discount offer if I port my loan. What is it?",
+      "at": 1795933169.526
+    },
+    {
+      "speaker": "agent",
+      "text": "I don't have that information on this call. Shall I pass you to a team member who can help with that?",
+      "at": 1795933169.538,
+      "latency": {
+        "llm_node_ttft": 1.431
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, please.",
+      "at": 1795933173.036
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Rajesh Iyer wants to know about a discount offer for porting his home loan.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "A team member will join you shortly to help with that. Take care, Rajesh, goodbye!",
+      "at": 1795933176.015,
+      "latency": {
+        "llm_node_ttft": 0.815
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 7.8e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.116,
+      "duration": 1.385,
+      "prompt_tokens": 6068,
+      "cached_tokens": 0,
+      "completion_tokens": 14
+    },
+    {
+      "ttft": 1.29,
+      "duration": 1.688,
+      "prompt_tokens": 6066,
+      "cached_tokens": 5696,
+      "completion_tokens": 19
+    },
+    {
+      "ttft": 1.722,
+      "duration": 1.791,
+      "prompt_tokens": 6096,
+      "cached_tokens": 6049,
+      "completion_tokens": 63
+    },
+    {
+      "ttft": 1.692,
+      "duration": 2.675,
+      "prompt_tokens": 6216,
+      "cached_tokens": 6082,
+      "completion_tokens": 43
+    },
+    {
+      "ttft": 1.425,
+      "duration": 2.018,
+      "prompt_tokens": 6279,
+      "cached_tokens": 6159,
+      "completion_tokens": 28
+    },
+    {
+      "ttft": 2.888,
+      "duration": 2.958,
+      "prompt_tokens": 6314,
+      "cached_tokens": 6256,
+      "completion_tokens": 74
+    },
+    {
+      "ttft": 0.809,
+      "duration": 1.721,
+      "prompt_tokens": 6430,
+      "cached_tokens": 6304,
+      "completion_tokens": 58
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

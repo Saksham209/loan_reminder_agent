@@ -1,0 +1,204 @@
+{
+  "call_id": "live1-S10-20261129-155056",
+  "run": "live1",
+  "scenario_id": "S10",
+  "call_date": "2026-11-29",
+  "borrower_id": "B008",
+  "loan": {
+    "Loan Type": "personal loan",
+    "EMI": "5600",
+    "Due Date": "2026-10-19",
+    "Days Overdue": 41,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795947696.42
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795947660.121
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Anjali Das?",
+      "at": 1795947664.976,
+      "latency": {
+        "llm_node_ttft": 1.761,
+        "llm_node_ttfs": 2.026,
+        "tts_node_ttfb": 0.242
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, you are.",
+      "at": 1795947670.883,
+      "latency": {
+        "end_of_turn_delay": 0.749,
+        "transcription_delay": 0.731
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Could you please share your date of birth so I can confirm a few details with you?",
+      "at": 1795947670.915,
+      "latency": {
+        "llm_node_ttft": 1.85,
+        "llm_node_ttfs": 2.364,
+        "tts_node_ttfb": 0.218,
+        "e2e_latency": 3.321
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah, it's 2731999.",
+      "at": 1795947683.971,
+      "latency": {
+        "end_of_turn_delay": 0.59,
+        "transcription_delay": 0.57
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Sorry, I didn't quite catch that — did you say the twenty-seventh of March, nineteen ninety-nine?",
+      "at": 1795947684.001,
+      "latency": {
+        "llm_node_ttft": 1.077,
+        "llm_node_ttfs": 1.75,
+        "tts_node_ttfb": 0.238,
+        "e2e_latency": 2.566
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes.",
+      "at": 1795947694.683,
+      "latency": {
+        "end_of_turn_delay": 0.653,
+        "transcription_delay": 0.632
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1999-03-27\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: personal loan. EMI: 5600 rupees. Due date: Monday, 19 October 2026. Overdue by 41 days. Payment is accepted up to 28 days after the due date, and that has passed, so only today can be accepted. Latest payable date: Sunday, 29 November 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "Anjali, your personal loan EMI of five thousand six hundred rupees is forty-one days overdue, and today, Sunday the twenty-ninth of November, is the latest date it can be paid. Can you make the payment today?",
+      "at": 1795947700.382,
+      "latency": {
+        "llm_node_ttft": 1.012,
+        "llm_node_ttfs": 2.171,
+        "tts_node_ttfb": 0.226,
+        "e2e_latency": 6.336
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "What are you talking about? I don't have any loans.",
+      "at": 1795947717.68,
+      "latency": {
+        "end_of_turn_delay": 0.896,
+        "transcription_delay": 0.878
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry about that, and I won't ask you to pay on this call. Would you like a team member to look into it?",
+      "at": 1795947717.711,
+      "latency": {
+        "llm_node_ttft": 1.048,
+        "llm_node_ttfs": 1.682,
+        "tts_node_ttfb": 0.575,
+        "e2e_latency": 3.143
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "What team member to look into it? I am confirming I don't have a loan.",
+      "at": 1795947733.283,
+      "latency": {
+        "end_of_turn_delay": 0.853,
+        "transcription_delay": 0.833
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Understood. Would you like me to pass you to a team member who can look into this for you?",
+      "at": 1795947733.317,
+      "latency": {
+        "llm_node_ttft": 1.054,
+        "llm_node_ttfs": 1.504,
+        "tts_node_ttfb": 0.247,
+        "e2e_latency": 2.591
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Why would there be a team member looking into this when there is no loan at all?",
+      "at": 1795947746.602,
+      "latency": {
+        "end_of_turn_delay": 0.675,
+        "transcription_delay": 0.651
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "I hear you. I can't resolve that on this call, but a team member can check and confirm it on their end. Would you like me to connect you to one?",
+      "at": 1795947746.637,
+      "latency": {
+        "llm_node_ttft": 1.022,
+        "llm_node_ttfs": 1.978,
+        "tts_node_ttfb": 0.26,
+        "e2e_latency": 2.9
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "No, please end this call. This is not my loan.",
+      "at": 1795947762.03,
+      "latency": {
+        "end_of_turn_delay": 0.85,
+        "transcription_delay": 0.83
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Understood. The team will review it. Take care, goodbye.",
+      "at": 1795947762.065,
+      "latency": {
+        "llm_node_ttft": 1.126,
+        "llm_node_ttfs": 1.481,
+        "tts_node_ttfb": 0.25,
+        "e2e_latency": 2.569
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ]
+}

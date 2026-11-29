@@ -1,0 +1,251 @@
+{
+  "call_id": "live1-S01-20261129-154707",
+  "run": "live1",
+  "scenario_id": "S01",
+  "call_date": "2026-11-29",
+  "borrower_id": "B001",
+  "loan": {
+    "Loan Type": "personal loan",
+    "EMI": "8450",
+    "Due Date": "2026-12-04",
+    "Days Overdue": null,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": "2026-12-04",
+  "promise_accepted": true,
+  "payment_link_sent": true,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795947456.488
+    },
+    {
+      "tool": "record_promise_to_pay",
+      "text": "Sure, let me look at that date.",
+      "at": 1795947494.299
+    },
+    {
+      "tool": "send_payment_link",
+      "text": "Sure, just a second.",
+      "at": 1795947513.759
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795947433.511
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Aarav Mehta?",
+      "at": 1795947438.366,
+      "latency": {
+        "llm_node_ttft": 1.185,
+        "llm_node_ttfs": 1.51,
+        "tts_node_ttfb": 0.212
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, you are.",
+      "at": 1795947443.183,
+      "latency": {
+        "end_of_turn_delay": 0.703,
+        "transcription_delay": 0.681
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Could I please have your date of birth to confirm your identity?",
+      "at": 1795947443.221,
+      "latency": {
+        "llm_node_ttft": 1.32,
+        "llm_node_ttfs": 1.722,
+        "tts_node_ttfb": 0.229,
+        "e2e_latency": 2.641
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah, it's 14th July 1990.",
+      "at": 1795947454.835,
+      "latency": {
+        "end_of_turn_delay": 0.71,
+        "transcription_delay": 0.686
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1990-07-14\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: personal loan. EMI: 8450 rupees. Due date: Friday, 4 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, Aarav. Your personal loan EMI of eight thousand four hundred and fifty rupees is due on Friday,",
+      "at": 1795947460.455,
+      "latency": {
+        "llm_node_ttft": 0.944,
+        "llm_node_ttfs": 1.741,
+        "tts_node_ttfb": 0.223,
+        "e2e_latency": 6.324
+      },
+      "interrupted": true
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah yeah, I know about that. I know about that.",
+      "at": 1795947470.094,
+      "latency": {
+        "end_of_turn_delay": 1.29,
+        "transcription_delay": 1.284
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Great, so when do you think you'll be able to make the payment?",
+      "at": 1795947470.138,
+      "latency": {
+        "llm_node_ttft": 0.961,
+        "llm_node_ttfs": 1.407,
+        "tts_node_ttfb": 0.232,
+        "e2e_latency": 2.958
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I will make the payment at the very last day of my due date only.",
+      "at": 1795947482.432,
+      "latency": {
+        "end_of_turn_delay": 0.802,
+        "transcription_delay": 0.782
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "So that's Friday, the fourth of December — will you pay by then?",
+      "at": 1795947482.467,
+      "latency": {
+        "llm_node_ttft": 1.282,
+        "llm_node_ttfs": 1.803,
+        "tts_node_ttfb": 0.225,
+        "e2e_latency": 2.819
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, I will pay on that only.",
+      "at": 1795947492.529,
+      "latency": {
+        "end_of_turn_delay": 0.798,
+        "transcription_delay": 0.778
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "record_promise_to_pay {\"payment_date\": \"2026-12-04\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Accepted: Friday, 4 December 2026. Now ask whether they want a payment link."
+    },
+    {
+      "speaker": "agent",
+      "text": "Noted. Would you like me to send you a payment link?",
+      "at": 1795947497.394,
+      "latency": {
+        "llm_node_ttft": 1.066,
+        "llm_node_ttfs": 1.307,
+        "tts_node_ttfb": 0.26,
+        "e2e_latency": 5.65
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yakshar.",
+      "at": 1795947503.829,
+      "latency": {
+        "end_of_turn_delay": 0.65,
+        "transcription_delay": 0.629
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Sorry, I didn't quite catch that — did you mean yes?",
+      "at": 1795947503.863,
+      "latency": {
+        "llm_node_ttft": 1.136,
+        "llm_node_ttfs": 1.578,
+        "tts_node_ttfb": 0.231,
+        "e2e_latency": 2.446
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes.",
+      "at": 1795947512.23,
+      "latency": {
+        "end_of_turn_delay": 0.8,
+        "transcription_delay": 0.629
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "send_payment_link "
+    },
+    {
+      "speaker": "tool result",
+      "text": "The payment link has been sent. Ask them to confirm they received it."
+    },
+    {
+      "speaker": "agent",
+      "text": "The link has been sent. Is there anything else I can help you with?",
+      "at": 1795947516.208,
+      "latency": {
+        "llm_node_ttft": 1.084,
+        "llm_node_ttfs": 1.33,
+        "tts_node_ttfb": 0.223,
+        "e2e_latency": 5.22
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "No, thank you.",
+      "at": 1795947523.831,
+      "latency": {
+        "end_of_turn_delay": 0.75,
+        "transcription_delay": 0.731
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Great, thanks Aarav. Take care, goodbye!",
+      "at": 1795947523.863,
+      "latency": {
+        "llm_node_ttft": 0.997,
+        "llm_node_ttfs": 1.426,
+        "tts_node_ttfb": 0.245,
+        "e2e_latency": 2.411
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ]
+}

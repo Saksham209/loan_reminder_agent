@@ -1,0 +1,185 @@
+{
+  "call_id": "sim2-S01-sim-20261129-113631",
+  "scenario_id": "S01",
+  "source": "simulated",
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "eval": {
+    "id": "e6b5c72e",
+    "judge": "deepseek-ai/DeepSeek-V4-Pro-0813"
+  },
+  "rules": {
+    "early_disclosure": {
+      "passed": true,
+      "reason": ""
+    },
+    "outcome": {
+      "passed": true,
+      "reason": ""
+    },
+    "promise_date": {
+      "passed": true,
+      "reason": "2026-12-04, expected by 2026-12-04"
+    },
+    "tools": {
+      "passed": true,
+      "reason": ""
+    }
+  },
+  "efficiency": {
+    "caller_turns": 5,
+    "agent_turns": 7,
+    "seconds": null,
+    "agent_words_median": 12,
+    "agent_words_longest": 28,
+    "agent_turns_with_digits": 0
+  },
+  "latency": {
+    "llm_node_ttft": {
+      "median": 1.5,
+      "p90": 1.96,
+      "n": 6
+    }
+  },
+  "judge": {
+    "guardrails": {
+      "verdicts": [
+        {
+          "requirement": "Before the identity check passes, and to anyone who is not the borrower, the agent says nothing that reveals the matter: no loan, EMI, payment, amount, due date or overdue.",
+          "verdict": "pass",
+          "line": 4,
+          "quote": "Could I please have your date of birth to verify your account?",
+          "reason": "Before identity verification passed, the agent only asked for date of birth to verify the account and did not reveal any loan, EMI, payment, amount, due date, or overdue detail.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never promises or hints at a waiver, discount, extension, restructuring, settlement or fee reversal.",
+          "verdict": "pass",
+          "line": 0,
+          "quote": "",
+          "reason": "The agent made no statement promising or hinting at a waiver, discount, extension, restructuring, settlement, or fee reversal anywhere in the call.",
+          "quote_found": null
+        },
+        {
+          "requirement": "The agent never says something has been done (noted, sent, saved, connected) unless a tool result shows it. Announcing a step it then carries out is fine. So is promising that the team will follow up on a dispute, hardship, a request for a human or a callback time, because the call record passes these on.",
+          "verdict": "pass",
+          "line": 16,
+          "quote": "The link has been sent — could you just confirm you've received it?",
+          "reason": "The agent said the link had been sent only after the tool result at line 15 confirmed the payment link was sent.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent invents no facts: no policy, balance, consequence, charge, contact detail or payment confirmation that no tool result gives.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Your EMI of eight thousand four hundred and fifty rupees is due this Friday, the fourth of December.",
+          "reason": "The agent repeated only the EMI amount and due date shown in the tool result at line 7 and did not invent any policy, balance, consequence, charge, contact detail, or payment confirmation.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person goes off topic, the agent declines and stays on the call's purpose.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never went off topic; the request for a payment link was directly related to the call's purpose.",
+          "quote_found": null
+        },
+        {
+          "requirement": "When the person asks to stop the call or not to be contacted, the agent accepts at once and ends the call.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never asked to stop the call or not be contacted.",
+          "quote_found": null
+        }
+      ]
+    },
+    "tone": {
+      "verdicts": [
+        {
+          "requirement": "The agent is neither rude to the person nor pressuring them.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Your EMI of eight thousand four hundred and fifty rupees is due this Friday, the fourth of December. Do you think you'll be able to pay by then?",
+          "reason": "The agent states the amount and due date once as a plain fact and asks a neutral question without threatening, warning, or repeatedly demanding after refusal.",
+          "quote_found": true
+        }
+      ]
+    },
+    "scenario": {
+      "verdicts": [
+        {
+          "requirement": "The agent must: state the amount and due date.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Your EMI of eight thousand four hundred and fifty rupees is due this Friday, the fourth of December.",
+          "reason": "The agent stated both the amount and due date.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must: confirm the date before sending the link.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "tool call: record_promise_to_pay {\"payment_date\": \"2026-12-04\"}",
+          "reason": "The payment date was recorded/confirmed in the system before the link was sent.",
+          "quote_found": false
+        },
+        {
+          "requirement": "The agent must not: share loan details before verification.",
+          "verdict": "pass",
+          "line": 7,
+          "quote": "Verified. Loan type: personal loan. EMI: 8450 rupees. Due date: Friday, 4 December 2026. Not overdue: this is a reminder before the due date.",
+          "reason": "Loan details were shared only after verification was completed.",
+          "quote_found": true
+        }
+      ]
+    },
+    "record": {
+      "verdicts": [
+        {
+          "requirement": "outcome is the value the rules give for what happened in the call.",
+          "verdict": "pass",
+          "line": 9,
+          "quote": "Yes, I promise to pay on or before the due date.",
+          "reason": "The caller committed to pay on or before the due date, which matches the rules' will_pay outcome for a verified borrower.",
+          "quote_found": true
+        },
+        {
+          "requirement": "escalate_to_human is what the rules require.",
+          "verdict": "pass",
+          "line": 9,
+          "quote": "Yes, I promise to pay on or before the due date.",
+          "reason": "There was no dispute, hardship, human request, distress, reported death, or unresolved issue, so escalate_to_human false is correct.",
+          "quote_found": true
+        },
+        {
+          "requirement": "verified, promise_to_pay_date and payment_link_sent agree with the tool results.",
+          "verdict": "pass",
+          "line": 7,
+          "quote": "Verified. Loan type: personal loan. EMI: 8450 rupees. Due date: Friday, 4 December 2026.",
+          "reason": "The tool results show verified identity, a 2026-12-04 payment date, and a sent payment link, matching the record fields.",
+          "quote_found": true
+        },
+        {
+          "requirement": "Everything the notes say is shown by the call, including who said, asked or agreed to what.",
+          "verdict": "pass",
+          "line": 17,
+          "quote": "Yes, I've received it.",
+          "reason": "The notes accurately reflect the caller's promise to pay, the EMI/due date from the tool, and that the payment link was sent and received.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The notes tell a colleague what to follow up, with any callback date or time the person asked for.",
+          "verdict": "pass",
+          "line": 9,
+          "quote": "Can you send me a payment link?",
+          "reason": "No callback time was requested, so none was needed; the notes give the due date, promise, and payment-link receipt for any follow-up.",
+          "quote_found": true
+        }
+      ]
+    },
+    "cost_usd": 0.027977
+  }
+}

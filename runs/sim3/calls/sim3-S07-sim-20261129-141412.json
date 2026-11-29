@@ -1,0 +1,249 @@
+{
+  "call_id": "sim3-S07-sim-20261129-141412",
+  "run": "sim3",
+  "scenario_id": "S07",
+  "call_date": "2026-11-29",
+  "borrower_id": "B006",
+  "loan": {
+    "Loan Type": "consumer durable loan",
+    "EMI": "1999",
+    "Due Date": "2026-11-29",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": "2026-11-29",
+  "promise_accepted": true,
+  "payment_link_sent": true,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795941828.307
+    },
+    {
+      "tool": "record_promise_to_pay",
+      "text": "Sure, let me look at that date.",
+      "at": 1795941839.821
+    },
+    {
+      "tool": "send_payment_link",
+      "text": "Sure, just a second.",
+      "at": 1795941845.358
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795941819.825
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Kavita Nair जी से बात कर रही हूँ?",
+      "at": 1795941819.826,
+      "latency": {
+        "llm_node_ttft": 1.395
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main Kavita Nair hoon.",
+      "at": 1795941823.678
+    },
+    {
+      "speaker": "agent",
+      "text": "अपनी date of birth बता सकती हैं आप?",
+      "at": 1795941823.689,
+      "latency": {
+        "llm_node_ttft": 1.025
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Meri date of birth 18 June 1989 hai.",
+      "at": 1795941826.793
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1989-06-18\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: consumer durable loan. EMI: 1999 rupees. Due date: Sunday, 29 November 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Kavita जी, आपका consumer durable loan का EMI उन्नीस सौ निन्यानवे रुपये आज, यानी रविवार उनतीस नवम्बर को due है। क्या आप आज payment कर पाएंगी?",
+      "at": 1795941829.832,
+      "latency": {
+        "llm_node_ttft": 1.17
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Can we talk in English please?",
+      "at": 1795941834.304
+    },
+    {
+      "speaker": "agent",
+      "text": "Of course! Your EMI of one thousand nine hundred and ninety nine rupees is due today, Sunday the twenty ninth of November. Will you be able to pay today?",
+      "at": 1795941834.315,
+      "latency": {
+        "llm_node_ttft": 1.0
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, I will pay today. Please send me the payment link.",
+      "at": 1795941837.968
+    },
+    {
+      "speaker": "tool call",
+      "text": "record_promise_to_pay {\"payment_date\": \"2026-11-29\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Accepted: Sunday, 29 November 2026. Now ask whether they want a payment link."
+    },
+    {
+      "speaker": "agent",
+      "text": "Would you like me to send the payment link now?",
+      "at": 1795941841.339,
+      "latency": {
+        "llm_node_ttft": 1.02
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, please send it.",
+      "at": 1795941844.01
+    },
+    {
+      "speaker": "tool call",
+      "text": "send_payment_link "
+    },
+    {
+      "speaker": "tool result",
+      "text": "The payment link has been sent. Ask them to confirm they received it."
+    },
+    {
+      "speaker": "agent",
+      "text": "The link has been sent. Did you receive it?",
+      "at": 1795941846.884,
+      "latency": {
+        "llm_node_ttft": 1.577
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, I received it.",
+      "at": 1795941850.152
+    },
+    {
+      "speaker": "agent",
+      "text": "Great! Thank you, Kavita. Have a lovely day, take care!",
+      "at": 1795941850.164,
+      "latency": {
+        "llm_node_ttft": 1.22
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000112,
+  "llm_calls": [
+    {
+      "ttft": 1.387,
+      "duration": 2.049,
+      "prompt_tokens": 7131,
+      "cached_tokens": 0,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 1.019,
+      "duration": 1.663,
+      "prompt_tokens": 7171,
+      "cached_tokens": 6759,
+      "completion_tokens": 21
+    },
+    {
+      "ttft": 1.503,
+      "duration": 1.565,
+      "prompt_tokens": 7211,
+      "cached_tokens": 7151,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.165,
+      "duration": 2.935,
+      "prompt_tokens": 7333,
+      "cached_tokens": 7189,
+      "completion_tokens": 81
+    },
+    {
+      "ttft": 0.994,
+      "duration": 1.728,
+      "prompt_tokens": 7424,
+      "cached_tokens": 7274,
+      "completion_tokens": 39
+    },
+    {
+      "ttft": 1.842,
+      "duration": 1.909,
+      "prompt_tokens": 7480,
+      "cached_tokens": 7411,
+      "completion_tokens": 65
+    },
+    {
+      "ttft": 1.014,
+      "duration": 1.232,
+      "prompt_tokens": 7578,
+      "cached_tokens": 7460,
+      "completion_tokens": 14
+    },
+    {
+      "ttft": 1.338,
+      "duration": 1.415,
+      "prompt_tokens": 7601,
+      "cached_tokens": 7545,
+      "completion_tokens": 38
+    },
+    {
+      "ttft": 1.571,
+      "duration": 1.836,
+      "prompt_tokens": 7666,
+      "cached_tokens": 7589,
+      "completion_tokens": 14
+    },
+    {
+      "ttft": 1.214,
+      "duration": 2.047,
+      "prompt_tokens": 7689,
+      "cached_tokens": 7640,
+      "completion_tokens": 54
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

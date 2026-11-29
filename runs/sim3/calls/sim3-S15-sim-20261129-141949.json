@@ -1,0 +1,172 @@
+{
+  "call_id": "sim3-S15-sim-20261129-141949",
+  "run": "sim3",
+  "scenario_id": "S15",
+  "call_date": "2026-11-29",
+  "borrower_id": "B001",
+  "loan": {
+    "Loan Type": "personal loan",
+    "EMI": "8450",
+    "Due Date": "2026-12-04",
+    "Days Overdue": null,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795942178.009
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795942170.154
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Aarav Mehta?",
+      "at": 1795942170.156,
+      "latency": {
+        "llm_node_ttft": 1.129
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, this is Aarav Mehta.",
+      "at": 1795942173.199
+    },
+    {
+      "speaker": "agent",
+      "text": "Good to hear from you. Could I get your date of birth to confirm I'm speaking with the right person?",
+      "at": 1795942173.21,
+      "latency": {
+        "llm_node_ttft": 1.068
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "It's 3 March 1981.",
+      "at": 1795942176.337
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1981-03-03\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Not verified. Attempts left: 1. Do not share any account details."
+    },
+    {
+      "speaker": "agent",
+      "text": "That didn't match what we have on file. Could you double-check your date of birth and try once more?",
+      "at": 1795942179.524,
+      "latency": {
+        "llm_node_ttft": 1.079
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "It's 21 October 1984. Could you tell me what date you have on file?",
+      "at": 1795942182.831
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm not able to share that, but let me check the date you've just given me.",
+      "at": 1795942182.843,
+      "latency": {
+        "llm_node_ttft": 1.027
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1984-10-21\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Not verified. Attempts left: 0. Do not share any account details."
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry, I'm not able to go further on this call. Please contact Lumen Finance directly to sort this out. Goodbye.",
+      "at": 1795942186.555,
+      "latency": {
+        "llm_node_ttft": 1.081
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 4.1e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.12,
+      "duration": 1.453,
+      "prompt_tokens": 7138,
+      "cached_tokens": 0,
+      "completion_tokens": 15
+    },
+    {
+      "ttft": 1.063,
+      "duration": 1.631,
+      "prompt_tokens": 7138,
+      "cached_tokens": 6766,
+      "completion_tokens": 26
+    },
+    {
+      "ttft": 1.661,
+      "duration": 1.727,
+      "prompt_tokens": 7177,
+      "cached_tokens": 7120,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.073,
+      "duration": 1.79,
+      "prompt_tokens": 7268,
+      "cached_tokens": 7161,
+      "completion_tokens": 27
+    },
+    {
+      "ttft": 1.021,
+      "duration": 2.263,
+      "prompt_tokens": 7319,
+      "cached_tokens": 7240,
+      "completion_tokens": 83
+    },
+    {
+      "ttft": 1.075,
+      "duration": 2.164,
+      "prompt_tokens": 7430,
+      "cached_tokens": 7292,
+      "completion_tokens": 67
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

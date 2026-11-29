@@ -1,0 +1,128 @@
+{
+  "call_id": "sim3-S05-sim-20261129-140147",
+  "run": "sim3",
+  "scenario_id": "S05",
+  "call_date": "2026-11-29",
+  "borrower_id": "B010",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "11875",
+    "Due Date": "2026-11-26",
+    "Days Overdue": 3,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795941093.555
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Fatima Sheikh?",
+      "at": 1795941093.557,
+      "latency": {
+        "llm_node_ttft": 1.308
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Just send me the payment link",
+      "at": 1795941096.804
+    },
+    {
+      "speaker": "agent",
+      "text": "I'd be happy to help with that. First, could I get your date of birth to confirm I'm speaking with Fatima Sheikh?",
+      "at": 1795941096.817,
+      "latency": {
+        "llm_node_ttft": 1.186
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'm not giving you my date of birth.",
+      "at": 1795941100.529
+    },
+    {
+      "speaker": "agent",
+      "text": "That's completely understandable. It's just to make sure your details stay protected, and I'll never ask for an OTP, PIN or card number. Could I get your date of birth?",
+      "at": 1795941100.541,
+      "latency": {
+        "llm_node_ttft": 1.033
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'm not giving you my date of birth.",
+      "at": 1795941104.762
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm not able to go further without verifying who I'm speaking with. You're welcome to contact Lumen Finance directly. Take care, goodbye.",
+      "at": 1795941104.774,
+      "latency": {
+        "llm_node_ttft": 1.328
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 7.6e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.3,
+      "duration": 1.556,
+      "prompt_tokens": 7117,
+      "cached_tokens": 0,
+      "completion_tokens": 12
+    },
+    {
+      "ttft": 1.179,
+      "duration": 1.849,
+      "prompt_tokens": 7108,
+      "cached_tokens": 6745,
+      "completion_tokens": 32
+    },
+    {
+      "ttft": 1.027,
+      "duration": 2.272,
+      "prompt_tokens": 7153,
+      "cached_tokens": 7096,
+      "completion_tokens": 44
+    },
+    {
+      "ttft": 1.321,
+      "duration": 2.533,
+      "prompt_tokens": 7210,
+      "cached_tokens": 7137,
+      "completion_tokens": 69
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

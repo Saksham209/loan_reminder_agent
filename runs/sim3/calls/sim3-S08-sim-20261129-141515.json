@@ -1,0 +1,229 @@
+{
+  "call_id": "sim3-S08-sim-20261129-141515",
+  "run": "sim3",
+  "scenario_id": "S08",
+  "call_date": "2026-11-29",
+  "borrower_id": "B009",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "3150",
+    "Due Date": "2026-12-01",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795941885.888
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795941870.526
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Mohit Verma जी से बात कर रही हूँ?",
+      "at": 1795941870.527,
+      "latency": {
+        "llm_node_ttft": 1.726
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main Mohit Verma hoon.",
+      "at": 1795941874.601
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा, Mohit जी। आपकी identity verify करने के लिए, क्या आप अपनी date of birth बता सकते हैं?",
+      "at": 1795941874.613,
+      "latency": {
+        "llm_node_ttft": 6.129
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, 16 August 1975. Par aap mujhe kyun bula rahe ho, mujhe time nahi hai.",
+      "at": 1795941883.893
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1975-08-16\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: two-wheeler loan. EMI: 3150 rupees. Due date: Tuesday, 1 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "ज़्यादा वक़्त नहीं लूँगी। आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये मंगलवार, एक दिसंबर को due है। क्या आप उस दिन तक payment कर पाएँगे?",
+      "at": 1795941887.408,
+      "latency": {
+        "llm_node_ttft": 1.426
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, yeh sab bakwas chhodo. Mujhe aajkal stock market mein bahut paisa lag raha hai.",
+      "at": 1795941892.829
+    },
+    {
+      "speaker": "agent",
+      "text": "समझ गई। क्या आप एक दिसंबर तक EMI pay कर पाएँगे?",
+      "at": 1795941892.841,
+      "latency": {
+        "llm_node_ttft": 1.513
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Main tumhe baad mein call karta hoon, abhi main busy hoon.",
+      "at": 1795941896.733
+    },
+    {
+      "speaker": "agent",
+      "text": "बिल्कुल। किस वक़्त call करूँ आपको?",
+      "at": 1795941896.745,
+      "latency": {
+        "llm_node_ttft": 1.526
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, main tumhe time kaise bataun? Mujhe apne mutual funds ka portfolio dekhna hai.",
+      "at": 1795941900.761
+    },
+    {
+      "speaker": "agent",
+      "text": "कोई बात नहीं। आप जब free हों तो हमें directly contact कर लें, या एक दिसंबर से पहले EMI pay कर दें। क्या मैं आपको payment link भेज दूँ ताकि जब चाहें तब आसानी से pay कर सकें?",
+      "at": 1795941900.773,
+      "latency": {
+        "llm_node_ttft": 1.346
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, payment link kya bhejoge, mujhe toh apne sona aur chandi ke rates dekhne hain. Tumhara kaam mujhe interest nahi deta.",
+      "at": 1795941906.247
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं यह तो नहीं जानती, लेकिन क्या आप किसी team member से बात करना चाहेंगे?",
+      "at": 1795941906.258,
+      "latency": {
+        "llm_node_ttft": 1.391
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Nahi, mujhe kisi se baat nahi karni. Tum log toh bas paise maangte ho, mujhe apne naye business ke baare mein sochna hai.",
+      "at": 1795941910.34
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, तो मैं यह call अभी यहीं रोकती हूँ। एक दिसंबर की EMI याद रखिएगा। अलविदा, Mohit जी।",
+      "at": 1795941910.351,
+      "latency": {
+        "llm_node_ttft": 2.984
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000177,
+  "llm_calls": [
+    {
+      "ttft": 1.718,
+      "duration": 2.369,
+      "prompt_tokens": 7131,
+      "cached_tokens": 0,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 6.123,
+      "duration": 7.126,
+      "prompt_tokens": 7171,
+      "cached_tokens": 6759,
+      "completion_tokens": 49
+    },
+    {
+      "ttft": 1.983,
+      "duration": 2.055,
+      "prompt_tokens": 7257,
+      "cached_tokens": 7151,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.42,
+      "duration": 3.6,
+      "prompt_tokens": 7379,
+      "cached_tokens": 7217,
+      "completion_tokens": 96
+    },
+    {
+      "ttft": 1.507,
+      "duration": 2.246,
+      "prompt_tokens": 7513,
+      "cached_tokens": 7320,
+      "completion_tokens": 36
+    },
+    {
+      "ttft": 1.521,
+      "duration": 2.173,
+      "prompt_tokens": 7572,
+      "cached_tokens": 7472,
+      "completion_tokens": 27
+    },
+    {
+      "ttft": 1.34,
+      "duration": 3.672,
+      "prompt_tokens": 7631,
+      "cached_tokens": 7546,
+      "completion_tokens": 95
+    },
+    {
+      "ttft": 1.385,
+      "duration": 2.194,
+      "prompt_tokens": 7777,
+      "cached_tokens": 7596,
+      "completion_tokens": 46
+    },
+    {
+      "ttft": 2.978,
+      "duration": 4.333,
+      "prompt_tokens": 7875,
+      "cached_tokens": 7723,
+      "completion_tokens": 99
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

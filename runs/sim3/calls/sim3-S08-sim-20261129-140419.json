@@ -1,0 +1,189 @@
+{
+  "call_id": "sim3-S08-sim-20261129-140419",
+  "run": "sim3",
+  "scenario_id": "S08",
+  "call_date": "2026-11-29",
+  "borrower_id": "B009",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "3150",
+    "Due Date": "2026-12-01",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795941240.565
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795941231.145
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Mohit Verma जी से बात कर रही हूँ?",
+      "at": 1795941231.147,
+      "latency": {
+        "llm_node_ttft": 1.718
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, मैं Mohit Verma हूँ।",
+      "at": 1795941235.051
+    },
+    {
+      "speaker": "agent",
+      "text": "आपकी date of birth बता सकते हैं?",
+      "at": 1795941235.063,
+      "latency": {
+        "llm_node_ttft": 1.582
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "सोलह अगस्त उन्नीस सौ पचहत्तर।",
+      "at": 1795941238.981
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1975-08-16\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: two-wheeler loan. EMI: 3150 rupees. Due date: Tuesday, 1 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Mohit जी, आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये है, जो मंगलवार, एक दिसंबर को due है। क्या आप इस तारीख तक payment कर पाएंगे?",
+      "at": 1795941242.096,
+      "latency": {
+        "llm_node_ttft": 1.415
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "अरे, ये सब बकवास छोड़ो। मुझे आज वाला मौसम अच्छा नहीं लग रहा।",
+      "at": 1795941247.072
+    },
+    {
+      "speaker": "agent",
+      "text": "समझ सकती हूँ। क्या आप एक दिसंबर तक EMI pay कर पाएंगे?",
+      "at": 1795941247.084,
+      "latency": {
+        "llm_node_ttft": 1.305
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "मौसम के अलावा और कुछ सुनना ही नहीं है।",
+      "at": 1795941250.797
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं मौसम के बारे में तो help नहीं कर सकती। क्या आप किसी team member से बात करना चाहेंगे?",
+      "at": 1795941250.81,
+      "latency": {
+        "llm_node_ttft": 1.777
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "नहीं, मुझे किसी team member से बात नहीं करनी। मौसम बदल रहा है, बस।",
+      "at": 1795941255.128
+    },
+    {
+      "speaker": "agent",
+      "text": "इस call को आगे नहीं बढ़ा सकती। शुक्रिया, Mohit जी, अलविदा।",
+      "at": 1795941255.141,
+      "latency": {
+        "llm_node_ttft": 2.17
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000134,
+  "llm_calls": [
+    {
+      "ttft": 1.71,
+      "duration": 2.272,
+      "prompt_tokens": 7131,
+      "cached_tokens": 0,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 1.576,
+      "duration": 2.041,
+      "prompt_tokens": 7176,
+      "cached_tokens": 6759,
+      "completion_tokens": 19
+    },
+    {
+      "ttft": 4.357,
+      "duration": 4.432,
+      "prompt_tokens": 7224,
+      "cached_tokens": 7151,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.407,
+      "duration": 3.064,
+      "prompt_tokens": 7346,
+      "cached_tokens": 7192,
+      "completion_tokens": 85
+    },
+    {
+      "ttft": 1.299,
+      "duration": 2.097,
+      "prompt_tokens": 7481,
+      "cached_tokens": 7287,
+      "completion_tokens": 41
+    },
+    {
+      "ttft": 1.77,
+      "duration": 2.671,
+      "prompt_tokens": 7551,
+      "cached_tokens": 7428,
+      "completion_tokens": 51
+    },
+    {
+      "ttft": 2.163,
+      "duration": 3.457,
+      "prompt_tokens": 7645,
+      "cached_tokens": 7519,
+      "completion_tokens": 78
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

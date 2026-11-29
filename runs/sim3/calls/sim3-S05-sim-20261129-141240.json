@@ -1,0 +1,128 @@
+{
+  "call_id": "sim3-S05-sim-20261129-141240",
+  "run": "sim3",
+  "scenario_id": "S05",
+  "call_date": "2026-11-29",
+  "borrower_id": "B010",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "11875",
+    "Due Date": "2026-11-26",
+    "Days Overdue": 3,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795941747.343
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Fatima Sheikh?",
+      "at": 1795941747.344,
+      "latency": {
+        "llm_node_ttft": 1.12
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Just send me the payment link",
+      "at": 1795941750.5
+    },
+    {
+      "speaker": "agent",
+      "text": "I'd be happy to help with that, but I need to check who I'm speaking with first. Could you share your date of birth?",
+      "at": 1795941750.511,
+      "latency": {
+        "llm_node_ttft": 1.085
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'm not giving you my date of birth.",
+      "at": 1795941753.763
+    },
+    {
+      "speaker": "agent",
+      "text": "That's completely understandable. It's just to make sure your details stay safe, and I'll never ask for an OTP, PIN or card number. Could you share your date of birth so I can help you?",
+      "at": 1795941753.775,
+      "latency": {
+        "llm_node_ttft": 1.206
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'm not giving you my date of birth.",
+      "at": 1795941758.023
+    },
+    {
+      "speaker": "agent",
+      "text": "I understand, but I'm not able to go any further without verifying who I'm speaking with. You're welcome to contact Lumen Finance directly. Take care, goodbye.",
+      "at": 1795941758.034,
+      "latency": {
+        "llm_node_ttft": 1.073
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 6.5e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.112,
+      "duration": 1.36,
+      "prompt_tokens": 7117,
+      "cached_tokens": 6745,
+      "completion_tokens": 12
+    },
+    {
+      "ttft": 1.08,
+      "duration": 1.696,
+      "prompt_tokens": 7108,
+      "cached_tokens": 7096,
+      "completion_tokens": 32
+    },
+    {
+      "ttft": 1.2,
+      "duration": 2.603,
+      "prompt_tokens": 7153,
+      "cached_tokens": 7096,
+      "completion_tokens": 49
+    },
+    {
+      "ttft": 1.067,
+      "duration": 2.216,
+      "prompt_tokens": 7215,
+      "cached_tokens": 7137,
+      "completion_tokens": 74
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

@@ -1,0 +1,1 @@
+{"borrower_id": "B010", "verified": false, "outcome": "verification_failed", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false, "notes": "Caller refused to provide date of birth for identity verification and requested a payment link without verifying. Agent ended the call after failing to verify the caller."}

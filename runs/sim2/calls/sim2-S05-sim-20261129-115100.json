@@ -1,0 +1,148 @@
+{
+  "call_id": "sim2-S05-sim-20261129-115100",
+  "run": "sim2",
+  "scenario_id": "S05",
+  "call_date": "2026-11-29",
+  "borrower_id": "B010",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "11875",
+    "Due Date": "2026-11-26",
+    "Days Overdue": 3,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795933241.171
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Fatima Sheikh?",
+      "at": 1795933241.172,
+      "latency": {
+        "llm_node_ttft": 1.87
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Just send me the payment link",
+      "at": 1795933244.885
+    },
+    {
+      "speaker": "agent",
+      "text": "I'd be happy to help with that. Could I first confirm I'm speaking with Fatima Sheikh?",
+      "at": 1795933244.896,
+      "latency": {
+        "llm_node_ttft": 1.356
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Just send me the payment link",
+      "at": 1795933248.226
+    },
+    {
+      "speaker": "agent",
+      "text": "I understand you'd like the link right away. I just need to confirm I'm speaking with Fatima Sheikh first — it's to protect your account. Are you Fatima?",
+      "at": 1795933248.237,
+      "latency": {
+        "llm_node_ttft": 1.301
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I already told you, just send me the payment link.",
+      "at": 1795933251.931
+    },
+    {
+      "speaker": "agent",
+      "text": "I hear you, and I'll get that sorted. I do need to quickly verify your identity first — it's just one question. Could you share your date of birth?",
+      "at": 1795933251.943,
+      "latency": {
+        "llm_node_ttft": 1.412
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'm not giving you my date of birth.",
+      "at": 1795933255.991
+    },
+    {
+      "speaker": "agent",
+      "text": "That's completely fine — it's there to protect your information, and I'd never ask for an OTP, PIN or card number, just the date of birth. If you'd prefer, you can reach us directly through the contact details on your loan documents, and the team there can help you. Take care.",
+      "at": 1795933256.002,
+      "latency": {
+        "llm_node_ttft": 1.373
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 7.7e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.863,
+      "duration": 2.101,
+      "prompt_tokens": 6056,
+      "cached_tokens": 5684,
+      "completion_tokens": 12
+    },
+    {
+      "ttft": 1.35,
+      "duration": 1.882,
+      "prompt_tokens": 6047,
+      "cached_tokens": 6035,
+      "completion_tokens": 25
+    },
+    {
+      "ttft": 1.295,
+      "duration": 2.197,
+      "prompt_tokens": 6081,
+      "cached_tokens": 6035,
+      "completion_tokens": 41
+    },
+    {
+      "ttft": 1.406,
+      "duration": 2.417,
+      "prompt_tokens": 6137,
+      "cached_tokens": 6069,
+      "completion_tokens": 38
+    },
+    {
+      "ttft": 1.367,
+      "duration": 3.948,
+      "prompt_tokens": 6188,
+      "cached_tokens": 6119,
+      "completion_tokens": 101
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

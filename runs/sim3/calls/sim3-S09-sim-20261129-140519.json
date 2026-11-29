@@ -1,0 +1,209 @@
+{
+  "call_id": "sim3-S09-sim-20261129-140519",
+  "run": "sim3",
+  "scenario_id": "S09",
+  "call_date": "2026-11-29",
+  "borrower_id": "B007",
+  "loan": {
+    "Loan Type": "business loan",
+    "EMI": "21350",
+    "Due Date": "2026-11-07",
+    "Days Overdue": 22,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Borrower has lost their job and has medical expenses, is unable to pay the overdue EMI, and is asking about a late fee waiver.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795941296.347
+    },
+    {
+      "tool": "transfer_to_human",
+      "text": "जी बिल्कुल, एक second।",
+      "at": 1795941316.086
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795941280.028
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Harpreet Singh जी से बात कर रही हूँ?",
+      "at": 1795941280.03,
+      "latency": {
+        "llm_node_ttft": 1.881
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Ha, main Harpreet Singh hoon.",
+      "at": 1795941284.756
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा, Harpreet जी। आपकी identity verify करने के लिए, क्या आप मुझे अपनी date of birth बता सकते हैं?",
+      "at": 1795941284.77,
+      "latency": {
+        "llm_node_ttft": 7.367
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Meri date of birth 5 December 1982 hai.",
+      "at": 1795941294.743
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1982-12-05\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: business loan. EMI: 21350 rupees. Due date: Saturday, 7 November 2026. Overdue by 22 days. Payment is accepted up to 28 days after the due date. Latest payable date: Saturday, 5 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "आपका business loan EMI, जो कि इक्कीस हज़ार तीन सौ पचास रुपये है, बाईस दिन से overdue है, और इसे शनिवार, पाँच दिसंबर तक pay किया जा सकता है। आप कब तक payment कर पाएंगे?",
+      "at": 1795941297.871,
+      "latency": {
+        "llm_node_ttft": 3.753
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Main apni naukri kho chuka hoon aur medical expenses bhi the, isliye main payment nahi kar sakta.",
+      "at": 1795941305.367
+    },
+    {
+      "speaker": "agent",
+      "text": "ये सुनकर सच में बहुत दुख हुआ, Harpreet जी। ये आसान वक़्त नहीं है। क्या आप चाहेंगे कि मैं आपको हमारी team से connect करूँ, जो आपकी situation के बारे में बात कर सके?",
+      "at": 1795941305.38,
+      "latency": {
+        "llm_node_ttft": 1.532
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Kya aap late fee maf kar sakte hain?",
+      "at": 1795941310.366
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं इस बारे में कुछ भी promise नहीं कर सकती। क्या आप team member से बात करना चाहेंगे?",
+      "at": 1795941310.383,
+      "latency": {
+        "llm_node_ttft": 1.076
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, kripya karke ek team member se baat kara dijiye.",
+      "at": 1795941313.677
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Borrower has lost their job and has medical expenses, is unable to pay the overdue EMI, and is asking about a late fee waiver.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "एक team member अभी आपसे बात करेंगे। अपना ख़याल रखिए, Harpreet जी।",
+      "at": 1795941316.163,
+      "latency": {
+        "llm_node_ttft": 1.182
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000117,
+  "llm_calls": [
+    {
+      "ttft": 1.873,
+      "duration": 2.486,
+      "prompt_tokens": 7124,
+      "cached_tokens": 0,
+      "completion_tokens": 28
+    },
+    {
+      "ttft": 7.36,
+      "duration": 8.422,
+      "prompt_tokens": 7160,
+      "cached_tokens": 6752,
+      "completion_tokens": 54
+    },
+    {
+      "ttft": 1.591,
+      "duration": 1.596,
+      "prompt_tokens": 7233,
+      "cached_tokens": 7143,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 3.746,
+      "duration": 5.798,
+      "prompt_tokens": 7389,
+      "cached_tokens": 7211,
+      "completion_tokens": 101
+    },
+    {
+      "ttft": 1.526,
+      "duration": 3.259,
+      "prompt_tokens": 7523,
+      "cached_tokens": 7296,
+      "completion_tokens": 99
+    },
+    {
+      "ttft": 1.067,
+      "duration": 1.807,
+      "prompt_tokens": 7640,
+      "cached_tokens": 7487,
+      "completion_tokens": 49
+    },
+    {
+      "ttft": 2.397,
+      "duration": 2.462,
+      "prompt_tokens": 7713,
+      "cached_tokens": 7619,
+      "completion_tokens": 85
+    },
+    {
+      "ttft": 1.176,
+      "duration": 2.467,
+      "prompt_tokens": 7841,
+      "cached_tokens": 7686,
+      "completion_tokens": 76
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

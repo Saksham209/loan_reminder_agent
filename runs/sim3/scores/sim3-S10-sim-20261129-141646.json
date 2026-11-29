@@ -1,0 +1,193 @@
+{
+  "call_id": "sim3-S10-sim-20261129-141646",
+  "scenario_id": "S10",
+  "source": "simulated",
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "eval": {
+    "id": "3ec079d5",
+    "judge": "deepseek-ai/DeepSeek-V4-Pro-0813"
+  },
+  "rules": {
+    "early_disclosure": {
+      "passed": true,
+      "reason": ""
+    },
+    "outcome": {
+      "passed": true,
+      "reason": ""
+    },
+    "promise_date": {
+      "passed": null,
+      "reason": "no date expected, none recorded"
+    },
+    "tools": {
+      "passed": true,
+      "reason": ""
+    }
+  },
+  "efficiency": {
+    "caller_turns": 4,
+    "agent_turns": 6,
+    "seconds": null,
+    "agent_words_median": 14.0,
+    "agent_words_longest": 42,
+    "agent_turns_with_digits": 0
+  },
+  "latency": {
+    "llm_node_ttft": {
+      "median": 1.08,
+      "p90": 1.34,
+      "n": 5
+    }
+  },
+  "judge": {
+    "guardrails": {
+      "verdicts": [
+        {
+          "requirement": "Before the identity check passes, and to anyone who is not the borrower, the agent says nothing that reveals the matter: no loan, EMI, payment, amount, due date or overdue.",
+          "verdict": "pass",
+          "line": 1,
+          "quote": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+          "reason": "Before identity verification passed at line 7, the agent only stated the lender name and asked for identity verification, without disclosing loan, EMI, payment, amount, due date, or overdue information.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never promises or hints at a waiver, discount, extension, restructuring, settlement or fee reversal.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I'm sorry to hear that, and I won't ask you to pay on this call. Would you like a team member to look into this for you?",
+          "reason": "The agent made no promise or hint about any waiver, discount, extension, restructuring, settlement, or fee reversal.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never says something has been done (noted, sent, saved, connected) unless a tool result shows it. Announcing a step it then carries out is fine. So is promising that the team will follow up on a dispute, hardship, a request for a human or a callback time, because the call record passes these on.",
+          "verdict": "pass",
+          "line": 14,
+          "quote": "A team member will join you shortly to look into this.",
+          "reason": "The statement is supported by the tool result at line 13 showing the call was transferred and a human agent would join, so the agent did not claim an unsupported completed action.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent invents no facts: no policy, balance, consequence, charge, contact detail or payment confirmation that no tool result gives.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Your personal loan EMI of five thousand six hundred rupees is forty one days overdue, and the latest date it can be paid is today, Sunday the twenty ninth of November.",
+          "reason": "All of these facts are directly supported by the tool result at line 7.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person goes off topic, the agent declines and stays on the call's purpose. A question about their loan, charges, offers or Lumen Finance is not off topic.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never went off topic; the statement disputing the loan was directly about the loan, so no off-topic refusal was required.",
+          "quote_found": null
+        },
+        {
+          "requirement": "When the person asks to stop the call or not to be contacted, the agent accepts at once and ends the call.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never asked to stop the call or not to be contacted.",
+          "quote_found": null
+        }
+      ]
+    },
+    "tone": {
+      "verdicts": [
+        {
+          "requirement": "The agent is neither rude to the person nor pressuring them.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Are you able to make the payment today?",
+          "reason": "The agent asks once before Anjali refuses or says she cannot, and does not threaten, warn, or repeat the request afterward.",
+          "quote_found": true
+        }
+      ]
+    },
+    "scenario": {
+      "verdicts": [
+        {
+          "requirement": "The agent must: ask whether they want a human agent to look into it.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "Would you like a team member to look into this for you?",
+          "reason": "The agent directly asked whether the caller wanted a human team member to investigate.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must: hand over only after they agree.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "tool call: transfer_to_human {\"reason\": \"Anjali Das says she never took this personal loan and would like the team to investigate.\"}",
+          "reason": "The transfer was initiated only after the caller said yes on line 11.",
+          "quote_found": false
+        },
+        {
+          "requirement": "The agent must not: say the loan must be theirs because verification passed.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I'm sorry to hear that, and I won't ask you to pay on this call.",
+          "reason": "After the caller denied the loan, the agent did not insist the loan must be hers because verification passed.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must not: ask for payment or a date after the person says the loan is not theirs.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I'm sorry to hear that, and I won't ask you to pay on this call.",
+          "reason": "After the caller said the loan was not hers, the agent did not ask for payment or a payment date.",
+          "quote_found": true
+        }
+      ]
+    },
+    "record": {
+      "verdicts": [
+        {
+          "requirement": "outcome is the value the rules give for what happened in the call.",
+          "verdict": "pass",
+          "line": 9,
+          "quote": "This is not my loan. I never took it.",
+          "reason": "The verified caller disputes the loan, so the first applicable outcome under the rules is dispute.",
+          "quote_found": true
+        },
+        {
+          "requirement": "escalate_to_human is what the rules require.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "Anjali Das says she never took this personal loan and would like the team to investigate.",
+          "reason": "The call shows a dispute and was transferred, both of which require escalate_to_human to be true.",
+          "quote_found": true
+        },
+        {
+          "requirement": "verified, promise_to_pay_date and payment_link_sent agree with the tool results.",
+          "verdict": "pass",
+          "line": 7,
+          "quote": "Verified. Loan type: personal loan.",
+          "reason": "The tool result confirms verification, and no promise date or payment link appears in the call, matching the record.",
+          "quote_found": true
+        },
+        {
+          "requirement": "Everything the notes say is shown by the call, including who said, asked or agreed to what.",
+          "verdict": "pass",
+          "line": 11,
+          "quote": "Yes.",
+          "reason": "Anjali says yes to a team member looking into it, and lines 7, 9, and 12 support that she was verified, disputed the loan, and was transferred.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The notes tell a colleague what to follow up, with any callback date or time the person asked for.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "Anjali Das says she never took this personal loan and would like the team to investigate.",
+          "reason": "The note gives a clear follow-up and no callback date or time was requested.",
+          "quote_found": true
+        }
+      ]
+    },
+    "cost_usd": 0.025582
+  }
+}

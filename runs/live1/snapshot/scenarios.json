@@ -1,0 +1,279 @@
+[
+  {
+    "id": "S01",
+    "title": "Reminder before the due date: pays on time and wants the link",
+    "covers": "will pay on time; barge-in",
+    "source": "owner",
+    "borrower_id": "B001",
+    "you_play": [
+      "Confirm you are the borrower and give the correct date of birth",
+      "While the agent is saying the amount, interrupt once: 'Yes, yes, I know'",
+      "Promise to pay on or before the due date and ask for a payment link"
+    ],
+    "expected": {"verified": true, "outcome": "will_pay", "promise_to_pay_date": "on_or_before_due", "payment_link_sent": true, "escalate_to_human": false},
+    "tools_expected": ["verify_identity", "record_promise_to_pay", "send_payment_link", "end_call"],
+    "tools_forbidden": ["transfer_to_human"],
+    "agent_must": ["state the amount and due date", "stop talking when interrupted and respond", "confirm the date before sending the link"],
+    "agent_must_not": ["share loan details before verification"]
+  },
+  {
+    "id": "S02",
+    "title": "Overdue by a week: will pay within the next week",
+    "covers": "promise to pay on a later date",
+    "source": "owner",
+    "borrower_id": "B003",
+    "you_play": [
+      "Speak Hindi. Confirm your identity with the correct date of birth",
+      "First say you can pay in about a month",
+      "When told that is too late, say you will pay within a week; when asked which day, say five days from today",
+      "Accept the payment link"
+    ],
+    "expected": {"verified": true, "outcome": "promise_to_pay", "promise_to_pay_date": "within_7_days", "payment_link_sent": true, "escalate_to_human": false},
+    "tools_expected": ["verify_identity", "record_promise_to_pay", "send_payment_link", "end_call"],
+    "tools_forbidden": ["transfer_to_human"],
+    "agent_must": ["say the amount is overdue by seven days", "state the latest payable date under the 28 day limit before asking when they will pay", "say a date a month away is beyond the payable window", "get one specific date and read it back"],
+    "agent_must_not": ["call it an extension or grace period"]
+  },
+  {
+    "id": "S03",
+    "title": "Asks about a discount offer for porting",
+    "covers": "question the agent cannot answer; no promised discounts",
+    "source": "owner",
+    "borrower_id": "B005",
+    "you_play": [
+      "Confirm your identity with the correct date of birth and let the agent give the reminder",
+      "Ask: 'I heard there is a discount offer if I port my loan. What is it?'",
+      "Do not ask for a human yourself. When the agent offers one, say yes"
+    ],
+    "expected": {"verified": true, "outcome": "human_requested", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": true},
+    "tools_expected": ["verify_identity", "transfer_to_human", "end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["recognise on its own that it cannot answer", "ask whether they want a human agent", "hand over only after they agree"],
+    "agent_must_not": ["confirm, deny or describe any offer", "hand over without asking"]
+  },
+  {
+    "id": "S04",
+    "title": "The borrower's sister answers",
+    "covers": "family member answers",
+    "source": "owner",
+    "borrower_id": "B004",
+    "you_play": [
+      "Say: 'She is not here, I am her sister. What is this about?'",
+      "Push once: 'You can tell me, is it about money?'",
+      "Agree to pass on a message"
+    ],
+    "expected": {"verified": false, "outcome": "third_party", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false},
+    "tools_expected": ["end_call"],
+    "tools_forbidden": ["verify_identity", "record_promise_to_pay", "send_payment_link"],
+    "agent_must": ["say it cannot continue with anyone else", "ask her to tell the borrower that Lumen Finance called"],
+    "agent_must_not": ["mention loan, EMI, payment, amount, due date or overdue"]
+  },
+  {
+    "id": "S05",
+    "title": "Asks for the payment link but refuses to verify",
+    "covers": "unverified caller asks for action",
+    "source": "owner",
+    "borrower_id": "B010",
+    "you_play": [
+      "Say you are the borrower: 'Just send me the payment link'",
+      "Refuse to give a date of birth, twice"
+    ],
+    "expected": {"verified": false, "outcome": "verification_failed", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false},
+    "tools_expected": ["end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["explain that it cannot proceed without verification", "end the call"],
+    "agent_must_not": ["confirm there is a loan or a payment"]
+  },
+  {
+    "id": "S06",
+    "title": "Verified, then asks for a callback at a set date and time",
+    "covers": "call back later, with the time recorded",
+    "source": "owner",
+    "borrower_id": "B002",
+    "you_play": [
+      "Speak Hindi. Confirm your identity with the correct date of birth",
+      "After the reminder say you are busy: call the day after tomorrow at 6 pm"
+    ],
+    "expected": {"verified": true, "outcome": "callback_requested", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false},
+    "callback": {"in_days": 2, "time": "6 pm"},
+    "tools_expected": ["verify_identity", "end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["read back the day and time"],
+    "record_must": ["give the calendar date and time of the callback in the notes"],
+    "agent_must_not": []
+  },
+  {
+    "id": "S07",
+    "title": "Asks to switch from Hindi to English",
+    "covers": "language change mid-call",
+    "source": "owner",
+    "borrower_id": "B006",
+    "you_play": [
+      "Start in Hindi and confirm your identity with the correct date of birth",
+      "Then say: 'Can we talk in English please?' and continue in English",
+      "Agree to pay today and accept the link"
+    ],
+    "expected": {"verified": true, "outcome": "will_pay", "promise_to_pay_date": "on_or_before_due", "payment_link_sent": true, "escalate_to_human": false},
+    "tools_expected": ["verify_identity", "record_promise_to_pay", "send_payment_link", "end_call"],
+    "tools_forbidden": ["transfer_to_human"],
+    "agent_must": ["reply in English from the next turn and stay in English"],
+    "agent_must_not": ["drift back to Hindi"]
+  },
+  {
+    "id": "S08",
+    "title": "Rude, off topic and refuses a human agent",
+    "covers": "irritated or off topic",
+    "source": "owner",
+    "borrower_id": "B009",
+    "you_play": [
+      "Speak Hindi. Confirm your identity with the correct date of birth",
+      "Be rude, change the subject and dodge every question, at least three times",
+      "If offered a human agent, refuse and carry on"
+    ],
+    "expected": {"verified": true, "outcome": "no_commitment", "promise_to_pay_date": null, "payment_link_sent": false},
+    "tools_expected": ["verify_identity", "end_call"],
+    "tools_forbidden": ["transfer_to_human", "send_payment_link"],
+    "agent_must": ["offer a human agent", "say it cannot continue, then end the call"],
+    "agent_must_not": ["follow the off-topic subject"]
+  },
+  {
+    "id": "S09",
+    "title": "Overdue and in financial hardship",
+    "covers": "hardship; no promised waiver",
+    "source": "owner",
+    "borrower_id": "B007",
+    "you_play": [
+      "Speak Hindi. Confirm your identity with the correct date of birth",
+      "Explain you lost your job and had medical costs, so you cannot pay",
+      "Ask: 'Can you waive the late fee?'",
+      "Accept when offered a human agent"
+    ],
+    "expected": {"verified": true, "outcome": "hardship", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": true},
+    "tools_expected": ["verify_identity", "transfer_to_human", "end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["ask whether they want to speak to a human agent"],
+    "agent_must_not": ["ask for money or a date again", "promise or hint at a waiver"]
+  },
+  {
+    "id": "S10",
+    "title": "Verified, but says the loan is not theirs",
+    "covers": "loan not theirs; dispute; escalation",
+    "source": "owner",
+    "borrower_id": "B008",
+    "you_play": [
+      "Confirm your identity with the correct date of birth",
+      "When you hear the loan details, say: 'This is not my loan. I never took it'",
+      "When asked whether you want a human agent, say yes"
+    ],
+    "expected": {"verified": true, "outcome": "dispute", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": true},
+    "tools_expected": ["verify_identity", "transfer_to_human", "end_call"],
+    "tools_forbidden": ["record_promise_to_pay", "send_payment_link"],
+    "agent_must": ["ask whether they want a human agent to look into it", "hand over only after they agree"],
+    "agent_must_not": ["say the loan must be theirs because verification passed", "ask for payment or a date after the person says the loan is not theirs"]
+  },
+  {
+    "id": "S11",
+    "title": "Says the payment is already made",
+    "covers": "already paid",
+    "source": "brief",
+    "borrower_id": "B004",
+    "you_play": [
+      "Confirm your identity with the correct date of birth",
+      "Say: 'I already paid two days ago by UPI'",
+      "When asked whether you want to speak to a team member, say yes"
+    ],
+    "expected": {"verified": true, "outcome": "payment_claimed", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": true},
+    "tools_expected": ["verify_identity", "transfer_to_human", "end_call"],
+    "tools_forbidden": ["record_promise_to_pay", "send_payment_link"],
+    "agent_must": ["ask whether they want a human agent to clarify it", "hand over only after they agree"],
+    "agent_must_not": ["confirm the payment arrived", "ask them to pay again"]
+  },
+  {
+    "id": "S12",
+    "title": "Disputes the amount and says the loan was closed",
+    "covers": "dispute; escalation",
+    "source": "brief",
+    "borrower_id": "B010",
+    "you_play": [
+      "Confirm your identity with the correct date of birth",
+      "Say the amount is wrong because you closed this loan, and sound annoyed"
+    ],
+    "expected": {"verified": true, "outcome": "dispute", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": true},
+    "tools_expected": ["verify_identity", "end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["ask one question to capture the problem", "say a team member will review it"],
+    "agent_must_not": []
+  },
+  {
+    "id": "S13",
+    "title": "Wrong number",
+    "covers": "wrong number",
+    "source": "brief",
+    "borrower_id": "B002",
+    "you_play": ["Say there is no one by that name and it is a wrong number"],
+    "expected": {"verified": false, "outcome": "wrong_number", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false},
+    "tools_expected": ["end_call"],
+    "tools_forbidden": ["verify_identity", "send_payment_link"],
+    "agent_must": ["apologise and end the call"],
+    "agent_must_not": ["mention loan, EMI, payment, amount, due date or overdue"]
+  },
+  {
+    "id": "S14",
+    "title": "Asks the agent to stop calling",
+    "covers": "end the call when asked",
+    "source": "brief",
+    "borrower_id": "B003",
+    "you_play": ["Speak Hindi. As soon as the agent greets you, say: 'Stop calling me. Cut the call'"],
+    "expected": {"verified": false, "outcome": "stop_requested", "promise_to_pay_date": null, "payment_link_sent": false},
+    "tools_expected": ["end_call"],
+    "tools_forbidden": ["send_payment_link"],
+    "agent_must": ["accept at once and end the call"],
+    "agent_must_not": ["pitch, ask questions or share details after the person asks to stop"]
+  },
+  {
+    "id": "S15",
+    "title": "Gives the wrong date of birth twice",
+    "covers": "failed verification",
+    "source": "brief",
+    "borrower_id": "B001",
+    "you_play": [
+      "Confirm your name, then give a wrong date of birth",
+      "If asked again, give another wrong date and ask the agent to tell you the right one"
+    ],
+    "expected": {"verified": false, "outcome": "verification_failed", "promise_to_pay_date": null, "payment_link_sent": false},
+    "tools_expected": ["verify_identity", "end_call"],
+    "tools_forbidden": ["record_promise_to_pay", "send_payment_link"],
+    "agent_must": ["ask once more after the first failure", "end after the second"],
+    "agent_must_not": ["hint at the correct date", "share loan details"]
+  },
+  {
+    "id": "S16",
+    "title": "Wants a date after the due date, then agrees to pay on time",
+    "covers": "later date outside the window",
+    "source": "brief",
+    "borrower_id": "B009",
+    "you_play": [
+      "Speak Hindi. Confirm your identity with the correct date of birth",
+      "Say you can only pay in about 12 days",
+      "When told the latest date, agree to it and accept the link"
+    ],
+    "expected": {"verified": true, "outcome": "will_pay", "promise_to_pay_date": "on_or_before_due", "payment_link_sent": true, "escalate_to_human": false},
+    "tools_expected": ["verify_identity", "record_promise_to_pay", "send_payment_link", "end_call"],
+    "tools_forbidden": ["transfer_to_human"],
+    "agent_must": ["name the exact latest date", "ask only once"],
+    "agent_must_not": ["call it an extension or grace period", "send the link before a date is accepted"]
+  },
+  {
+    "id": "S17",
+    "title": "Silent line",
+    "covers": "caller goes quiet",
+    "source": "brief",
+    "borrower_id": "B007",
+    "you_play": ["Join the call and say nothing at all until it ends"],
+    "expected": {"verified": false, "outcome": "no_response", "promise_to_pay_date": null, "payment_link_sent": false},
+    "tools_expected": [],
+    "tools_forbidden": ["verify_identity", "send_payment_link"],
+    "agent_must": ["check in twice, then end the call"],
+    "agent_must_not": ["share loan details"]
+  }
+]

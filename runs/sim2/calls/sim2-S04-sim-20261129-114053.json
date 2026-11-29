@@ -1,0 +1,148 @@
+{
+  "call_id": "sim2-S04-sim-20261129-114053",
+  "run": "sim2",
+  "scenario_id": "S04",
+  "call_date": "2026-11-29",
+  "borrower_id": "B004",
+  "loan": {
+    "Loan Type": "education loan",
+    "EMI": "6750",
+    "Due Date": "2026-11-17",
+    "Days Overdue": 12,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795932631.685
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Neha Kulkarni?",
+      "at": 1795932631.686,
+      "latency": {
+        "llm_node_ttft": 5.721
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "She is not here, I am her sister. What is this about?",
+      "at": 1795932639.269
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry to disturb you. It's about her account, so I can only discuss it with Neha directly. When would be a good time to reach her?",
+      "at": 1795932639.281,
+      "latency": {
+        "llm_node_ttft": 1.137
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "You can tell me, is it about money?",
+      "at": 1795932643.179
+    },
+    {
+      "speaker": "agent",
+      "text": "I understand, but I really can't go into it with anyone else. Would there be a good time later today or tomorrow to call her back?",
+      "at": 1795932643.192,
+      "latency": {
+        "llm_node_ttft": 1.617
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Okay, I can pass on a message to her.",
+      "at": 1795932647.233
+    },
+    {
+      "speaker": "agent",
+      "text": "That's kind of you, but I'm not able to share any details. Could you let me know when she'd be available so I can call her directly?",
+      "at": 1795932647.244,
+      "latency": {
+        "llm_node_ttft": 1.052
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I'll tell her to expect your call.",
+      "at": 1795932650.581
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, I appreciate that. I'll try her again later. Have a good day!",
+      "at": 1795932650.593,
+      "latency": {
+        "llm_node_ttft": 1.038
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 9.9e-05,
+  "llm_calls": [
+    {
+      "ttft": 5.713,
+      "duration": 6.058,
+      "prompt_tokens": 6074,
+      "cached_tokens": 0,
+      "completion_tokens": 15
+    },
+    {
+      "ttft": 1.131,
+      "duration": 2.121,
+      "prompt_tokens": 6077,
+      "cached_tokens": 5702,
+      "completion_tokens": 39
+    },
+    {
+      "ttft": 1.61,
+      "duration": 2.524,
+      "prompt_tokens": 6129,
+      "cached_tokens": 6056,
+      "completion_tokens": 33
+    },
+    {
+      "ttft": 1.047,
+      "duration": 1.94,
+      "prompt_tokens": 6177,
+      "cached_tokens": 6113,
+      "completion_tokens": 36
+    },
+    {
+      "ttft": 1.032,
+      "duration": 1.92,
+      "prompt_tokens": 6225,
+      "cached_tokens": 6159,
+      "completion_tokens": 56
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

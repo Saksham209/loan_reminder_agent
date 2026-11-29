@@ -1,0 +1,149 @@
+{
+  "call_id": "sim2-S06-sim-20261129-115148",
+  "run": "sim2",
+  "scenario_id": "S06",
+  "call_date": "2026-11-29",
+  "borrower_id": "B002",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "2890",
+    "Due Date": "2026-12-02",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795933296.109
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795933283.208
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Sunita Rao जी से बात कर रही हूँ?",
+      "at": 1795933283.209,
+      "latency": {
+        "llm_node_ttft": 1.6
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main Sunita Rao bol rahi hoon.",
+      "at": 1795933287.142
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा, Sunita जी। आपकी identity confirm करने के लिए, क्या आप मुझे अपनी date of birth बता सकती हैं?",
+      "at": 1795933287.155,
+      "latency": {
+        "llm_node_ttft": 1.371
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Meri date of birth 2 November 1985 hai.",
+      "at": 1795933291.127
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1985-11-02\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: two-wheeler loan. EMI: 2890 rupees. Due date: Wednesday, 2 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Verify हो गया, शुक्रिया। आपके two-wheeler loan की EMI दो हज़ार आठ सौ नब्बे rupees है, जो बुधवार, दो दिसंबर को due है। क्या आप उस तारीख तक payment कर पाएंगी?",
+      "at": 1795933297.623,
+      "latency": {
+        "llm_node_ttft": 2.094
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Main abhi busy hoon, aap parson shaam 6 baje call kijiye.",
+      "at": 1795933303.004
+    },
+    {
+      "speaker": "agent",
+      "text": "ज़रूर, परसों मतलब मंगलवार, एक दिसंबर को शाम छह बजे call करूँगी। तब तक का ख्याल रखें, Sunita जी।",
+      "at": 1795933303.016,
+      "latency": {
+        "llm_node_ttft": 3.195
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 6.3e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.593,
+      "duration": 2.222,
+      "prompt_tokens": 6068,
+      "cached_tokens": 5696,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 1.364,
+      "duration": 2.502,
+      "prompt_tokens": 6112,
+      "cached_tokens": 6088,
+      "completion_tokens": 53
+    },
+    {
+      "ttft": 4.97,
+      "duration": 5.036,
+      "prompt_tokens": 6184,
+      "cached_tokens": 6088,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 2.088,
+      "duration": 3.976,
+      "prompt_tokens": 6306,
+      "cached_tokens": 6162,
+      "completion_tokens": 93
+    },
+    {
+      "ttft": 3.19,
+      "duration": 4.743,
+      "prompt_tokens": 6425,
+      "cached_tokens": 6247,
+      "completion_tokens": 102
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "call_id": "sim3-S14-sim-20261129-140825",
+  "run": "sim3",
+  "scenario_id": "S14",
+  "call_date": "2026-11-29",
+  "borrower_id": "B003",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "14200",
+    "Due Date": "2026-11-22",
+    "Days Overdue": 7,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795941498.992
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Imran Qureshi जी से बात कर रही हूँ?",
+      "at": 1795941498.994,
+      "latency": {
+        "llm_node_ttft": 1.23
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Stop calling me. Cut the call.",
+      "at": 1795941502.476
+    },
+    {
+      "speaker": "agent",
+      "text": "समझ गई, कोई बात नहीं। अलविदा!",
+      "at": 1795941502.488,
+      "latency": {
+        "llm_node_ttft": 1.201
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 3.2e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.223,
+      "duration": 1.834,
+      "prompt_tokens": 7138,
+      "cached_tokens": 0,
+      "completion_tokens": 30
+    },
+    {
+      "ttft": 1.195,
+      "duration": 2.127,
+      "prompt_tokens": 7173,
+      "cached_tokens": 6766,
+      "completion_tokens": 59
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "call_id": "live1-S09-20261129-154855",
+  "run": "live1",
+  "scenario_id": "S09",
+  "call_date": "2026-11-29",
+  "borrower_id": "B007",
+  "loan": {
+    "Loan Type": "business loan",
+    "EMI": "21350",
+    "Due Date": "2026-11-07",
+    "Days Overdue": 22,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Borrower is facing financial difficulty due to illness and job loss, and wants to discuss their situation and a possible late fee waiver.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795947567.086
+    },
+    {
+      "tool": "transfer_to_human",
+      "text": "जी बिल्कुल, एक second।",
+      "at": 1795947639.575
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795947540.994
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Harpreet Singh जी से बात कर रही हूँ?",
+      "at": 1795947545.541,
+      "latency": {
+        "llm_node_ttft": 1.599,
+        "llm_node_ttfs": 2.192,
+        "tts_node_ttfb": 0.239
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main bhi.",
+      "at": 1795947550.661,
+      "latency": {
+        "end_of_turn_delay": 0.805,
+        "transcription_delay": 0.631
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा, Harpreet जी। आपकी identity verify करने के लिए, क्या आप मुझे अपनी date of birth बता सकते हैं?",
+      "at": 1795947550.846,
+      "latency": {
+        "llm_node_ttft": 1.162,
+        "llm_node_ttfs": 2.307,
+        "tts_node_ttfb": 0.224,
+        "e2e_latency": 3.17
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, 5 December 1982.",
+      "at": 1795947565.441,
+      "latency": {
+        "end_of_turn_delay": 0.802,
+        "transcription_delay": 0.51
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1982-12-05\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: business loan. EMI: 21350 rupees. Due date: Saturday, 7 November 2026. Overdue by 22 days. Payment is accepted up to 28 days after the due date. Latest payable date: Saturday, 5 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "Harpreet जी, आपका business loan EMI twenty one thousand three hundred and fifty rupees का है, जो बाईस दिन से overdue है। इसे अब Saturday, पाँच दिसंबर तक pay किया जा सकता है। क्या आप तब तक payment कर पाएंगे?",
+      "at": 1795947570.271,
+      "latency": {
+        "llm_node_ttft": 1.109,
+        "llm_node_ttfs": 1.982,
+        "tts_node_ttfb": 0.214,
+        "e2e_latency": 5.863
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Ji hua kya hai? Mujhe thodi tabiyat meri bigad gayi hai, jiske kaaran meri naukri bhi chali gayi hai. To is baar ki payment mujhe nahi lag raha ki main kar paunga.",
+      "at": 1795947596.501,
+      "latency": {
+        "end_of_turn_delay": 0.741,
+        "transcription_delay": 0.72
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Harpreet जी, यह सुनकर सच में बहुत दुख हुआ। तबियत भी खराब और नौकरी भी जाना, यह बहुत मुश्किल वक्त है। मैं आपसे payment के बारे में ज़ोर नहीं दूँगी। क्या आप हमारी team से बात करना चाहेंगे जो आपकी situation को समझकर आगे help कर सके?",
+      "at": 1795947596.535,
+      "latency": {
+        "llm_node_ttft": 1.107,
+        "llm_node_ttfs": 1.939,
+        "tts_node_ttfb": 0.221,
+        "e2e_latency": 2.887
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Kya aap mujhe yeh bata sakte hain kya ki ispe koi late fee aap meri maaf kar sakein?",
+      "at": 1795947626.18,
+      "latency": {
+        "end_of_turn_delay": 0.719,
+        "transcription_delay": 0.7
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं यह promise नहीं कर सकती। क्या आप हमारी team से इस बारे में बात करना चाहेंगे?",
+      "at": 1795947626.212,
+      "latency": {
+        "llm_node_ttft": 1.165,
+        "llm_node_ttfs": 1.58,
+        "tts_node_ttfb": 0.241,
+        "e2e_latency": 2.529
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Theek hai.",
+      "at": 1795947637.161,
+      "latency": {
+        "end_of_turn_delay": 0.801,
+        "transcription_delay": 0.632
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Borrower is facing financial difficulty due to illness and job loss, and wants to discuss their situation and a possible late fee waiver.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "अभी एक team member आपसे बात करेंगे। जल्द ठीक हों, Harpreet जी। Take care।",
+      "at": 1795947641.575,
+      "latency": {
+        "llm_node_ttft": 1.105,
+        "llm_node_ttfs": 1.774,
+        "tts_node_ttfb": 0.27,
+        "e2e_latency": 5.17
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ]
+}

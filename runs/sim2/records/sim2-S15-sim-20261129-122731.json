@@ -1,0 +1,1 @@
+{"borrower_id": "B001", "verified": false, "outcome": "verification_failed", "promise_to_pay_date": null, "payment_link_sent": false, "escalate_to_human": false, "notes": "Caller could not verify identity; two date-of-birth attempts failed. Agent ended the call without discussing any account details."}

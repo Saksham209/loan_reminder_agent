@@ -1,0 +1,189 @@
+{
+  "call_id": "sim3-S11-sim-20261129-140651",
+  "run": "sim3",
+  "scenario_id": "S11",
+  "call_date": "2026-11-29",
+  "borrower_id": "B004",
+  "loan": {
+    "Loan Type": "education loan",
+    "EMI": "6750",
+    "Due Date": "2026-11-17",
+    "Days Overdue": 12,
+    "Language": "English"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Neha says she already paid her education loan EMI two days ago via UPI and would like it confirmed.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795941395.401
+    },
+    {
+      "tool": "transfer_to_human",
+      "text": "Sure, let me arrange that.",
+      "at": 1795941408.148
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "Hello, I am Priya, talking on behalf of Lumen Finance.",
+      "at": 1795941384.693
+    },
+    {
+      "speaker": "agent",
+      "text": "Am I speaking with Neha Kulkarni?",
+      "at": 1795941384.694,
+      "latency": {
+        "llm_node_ttft": 1.236
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, this is Neha Kulkarni.",
+      "at": 1795941387.908
+    },
+    {
+      "speaker": "agent",
+      "text": "Good to hear from you, Neha. Could I get your date of birth to confirm your identity?",
+      "at": 1795941387.924,
+      "latency": {
+        "llm_node_ttft": 2.433
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "30 January 1996.",
+      "at": 1795941392.32
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1996-01-30\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: education loan. EMI: 6750 rupees. Due date: Tuesday, 17 November 2026. Overdue by 12 days. Payment is accepted up to 28 days after the due date. Latest payable date: Tuesday, 15 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your education loan EMI of six thousand seven hundred and fifty rupees was due on Tuesday, the seventeenth of November and is now twelve days overdue. The latest date it can be paid is Tuesday, the fifteenth of December. When would you be able to make the payment?",
+      "at": 1795941396.929,
+      "latency": {
+        "llm_node_ttft": 1.391
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "I already paid two days ago by UPI.",
+      "at": 1795941401.204
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for letting me know. I can't confirm payments on this call — would you like me to pass you to a team member who can look into it?",
+      "at": 1795941401.216,
+      "latency": {
+        "llm_node_ttft": 1.488
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, please.",
+      "at": 1795941405.522
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Neha says she already paid her education loan EMI two days ago via UPI and would like it confirmed.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "A team member will join you shortly to sort that out. Take care, Neha!",
+      "at": 1795941408.231,
+      "latency": {
+        "llm_node_ttft": 1.49
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000101,
+  "llm_calls": [
+    {
+      "ttft": 1.227,
+      "duration": 1.569,
+      "prompt_tokens": 7138,
+      "cached_tokens": 0,
+      "completion_tokens": 15
+    },
+    {
+      "ttft": 2.424,
+      "duration": 2.958,
+      "prompt_tokens": 7138,
+      "cached_tokens": 6766,
+      "completion_tokens": 25
+    },
+    {
+      "ttft": 3.069,
+      "duration": 3.148,
+      "prompt_tokens": 7174,
+      "cached_tokens": 7120,
+      "completion_tokens": 63
+    },
+    {
+      "ttft": 1.384,
+      "duration": 2.599,
+      "prompt_tokens": 7330,
+      "cached_tokens": 7160,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.481,
+      "duration": 2.541,
+      "prompt_tokens": 7405,
+      "cached_tokens": 7237,
+      "completion_tokens": 35
+    },
+    {
+      "ttft": 2.615,
+      "duration": 2.687,
+      "prompt_tokens": 7447,
+      "cached_tokens": 7389,
+      "completion_tokens": 78
+    },
+    {
+      "ttft": 1.483,
+      "duration": 2.401,
+      "prompt_tokens": 7567,
+      "cached_tokens": 7437,
+      "completion_tokens": 56
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

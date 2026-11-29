@@ -1,0 +1,210 @@
+{
+  "call_id": "live1-S07-20261129-160210",
+  "run": "live1",
+  "scenario_id": "S07",
+  "call_date": "2026-11-29",
+  "borrower_id": "B006",
+  "loan": {
+    "Loan Type": "consumer durable loan",
+    "EMI": "1999",
+    "Due Date": "2026-11-29",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": "2026-11-29",
+  "promise_accepted": true,
+  "payment_link_sent": true,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "Thanks, just a second while I verify.",
+      "at": 1795948369.472
+    },
+    {
+      "tool": "record_promise_to_pay",
+      "text": "Sure, let me look at that date.",
+      "at": 1795948391.295
+    },
+    {
+      "tool": "send_payment_link",
+      "text": "Sure, just a second.",
+      "at": 1795948402.644
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795948335.724
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Kavita Nair जी से बात कर रही हूँ?",
+      "at": 1795948340.268,
+      "latency": {
+        "llm_node_ttft": 1.01,
+        "llm_node_ttfs": 1.732,
+        "tts_node_ttfb": 0.221
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "uh, can you please talk in English?",
+      "at": 1795948347.911,
+      "latency": {
+        "end_of_turn_delay": 0.637,
+        "transcription_delay": 0.617
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Of course! Am I speaking with Kavita Nair?",
+      "at": 1795948347.94,
+      "latency": {
+        "llm_node_ttft": 1.217,
+        "llm_node_ttfs": 1.538,
+        "tts_node_ttfb": 0.223,
+        "e2e_latency": 2.386
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes.",
+      "at": 1795948356.072,
+      "latency": {
+        "end_of_turn_delay": 0.801,
+        "transcription_delay": 0.681
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Could you please share your date of birth so I can verify your account?",
+      "at": 1795948356.203,
+      "latency": {
+        "llm_node_ttft": 1.005,
+        "llm_node_ttfs": 1.455,
+        "tts_node_ttfb": 0.245,
+        "e2e_latency": 2.389
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah, it's 18-6-1989.",
+      "at": 1795948367.822,
+      "latency": {
+        "end_of_turn_delay": 0.803,
+        "transcription_delay": 0.78
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1989-06-18\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: consumer durable loan. EMI: 1999 rupees. Due date: Sunday, 29 November 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your identity's verified, Kavita. Your consumer durable loan EMI of one thousand nine hundred and ninety nine rupees is due today, Sunday the twenty ninth of November. Will you be able to pay today?",
+      "at": 1795948373.45,
+      "latency": {
+        "llm_node_ttft": 1.072,
+        "llm_node_ttfs": 1.483,
+        "tts_node_ttfb": 0.225,
+        "e2e_latency": 6.423
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, I can.",
+      "at": 1795948389.37,
+      "latency": {
+        "end_of_turn_delay": 0.65,
+        "transcription_delay": 0.631
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "record_promise_to_pay {\"payment_date\": \"2026-11-29\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Accepted: Sunday, 29 November 2026. Now ask whether they want a payment link."
+    },
+    {
+      "speaker": "agent",
+      "text": "Noted. Would you like me to send you a payment link?",
+      "at": 1795948394.336,
+      "latency": {
+        "llm_node_ttft": 1.055,
+        "llm_node_ttfs": 1.437,
+        "tts_node_ttfb": 0.222,
+        "e2e_latency": 5.726
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yes, okay.",
+      "at": 1795948401.369,
+      "latency": {
+        "end_of_turn_delay": 0.848,
+        "transcription_delay": 0.829
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "send_payment_link "
+    },
+    {
+      "speaker": "tool result",
+      "text": "The payment link has been sent. Ask them to confirm they received it."
+    },
+    {
+      "speaker": "agent",
+      "text": "The link's been sent! Could you check if you've received it?",
+      "at": 1795948405.1,
+      "latency": {
+        "llm_node_ttft": 1.032,
+        "llm_node_ttfs": 1.338,
+        "tts_node_ttfb": 0.241,
+        "e2e_latency": 5.194
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeah, got it.",
+      "at": 1795948413.471,
+      "latency": {
+        "end_of_turn_delay": 0.749,
+        "transcription_delay": 0.729
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "Great! Thanks, Kavita. Have a lovely day, take care. Goodbye!",
+      "at": 1795948413.505,
+      "latency": {
+        "llm_node_ttft": 1.042,
+        "llm_node_ttfs": 1.446,
+        "tts_node_ttfb": 0.282,
+        "e2e_latency": 2.465
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ]
+}

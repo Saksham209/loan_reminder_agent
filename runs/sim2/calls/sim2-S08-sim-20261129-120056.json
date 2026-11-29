@@ -1,0 +1,389 @@
+{
+  "call_id": "sim2-S08-sim-20261129-120056",
+  "run": "sim2",
+  "scenario_id": "S08",
+  "call_date": "2026-11-29",
+  "borrower_id": "B009",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "3150",
+    "Due Date": "2026-12-01",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795933794.129
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795933785.699
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Mohit Verma जी से बात कर रही हूँ?",
+      "at": 1795933785.7,
+      "latency": {
+        "llm_node_ttft": 1.128
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main hi Mohit Verma hoon.",
+      "at": 1795933789.219
+    },
+    {
+      "speaker": "agent",
+      "text": "आपकी identity confirm करने के लिए, क्या आप अपनी date of birth बता सकते हैं?",
+      "at": 1795933789.231,
+      "latency": {
+        "llm_node_ttft": 1.072
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, 16 August 1975.",
+      "at": 1795933792.525
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1975-08-16\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: two-wheeler loan. EMI: 3150 rupees. Due date: Tuesday, 1 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Verify हो गया, शुक्रिया। आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये है, जो मंगलवार, एक दिसंबर को due है। क्या आप इस तारीख तक payment कर पाएंगे?",
+      "at": 1795933795.648,
+      "latency": {
+        "llm_node_ttft": 1.615
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, yeh sab chhodo, aaj ka din toh bahut accha hai, hai na?",
+      "at": 1795933800.736
+    },
+    {
+      "speaker": "agent",
+      "text": "Ha, bilkul! Par main aapka zyada waqt nahi lungi. Toh kya aap ek December tak payment kar paenge?",
+      "at": 1795933800.748,
+      "latency": {
+        "llm_node_ttft": 1.158
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, payment-payment chhodo, pehle yeh batao aaj ka mausam kaisa hai?",
+      "at": 1795933804.726
+    },
+    {
+      "speaker": "agent",
+      "text": "Ha ha, samajh sakti hoon! Par yeh mera kaam nahi, main sirf aapki account ki baat kar sakti hoon. Toh ek December ko payment ho jayegi?",
+      "at": 1795933804.737,
+      "latency": {
+        "llm_node_ttft": 1.052
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum logon ko sirf paisa paisa soojhta hai! Humein toh cricket ki baat karni hai, aaj match hai na?",
+      "at": 1795933811.875
+    },
+    {
+      "speaker": "agent",
+      "text": "Bilkul samajh sakti hoon, Mohit ji! Par main sirf account ke baare mein baat kar sakti hoon. Kya ek December tak EMI pay kar paenge?",
+      "at": 1795933811.886,
+      "latency": {
+        "llm_node_ttft": 1.649
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum log toh bas apni hi sunte ho! Pehle batao, India ka score kya hai?",
+      "at": 1795933817.782
+    },
+    {
+      "speaker": "agent",
+      "text": "Yeh toh mujhe nahi pata, yaar! Main sirf aapke account ke baare mein help kar sakti hoon. Toh bata dijiye, ek December tak payment ho jayegi kya?",
+      "at": 1795933817.794,
+      "latency": {
+        "llm_node_ttft": 1.074
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum logon ko lagta hai main sirf paisa ke baare mein sochta hoon? Aaj toh Sunday hai, aaram ka din hai!",
+      "at": 1795933822.866
+    },
+    {
+      "speaker": "agent",
+      "text": "Bilkul, Sunday hai aur main zyada waqt nahi lungi। Bas itna bata dijiye, ek December ko payment ho jayegi?",
+      "at": 1795933822.877,
+      "latency": {
+        "llm_node_ttft": 1.075
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, yeh sab kya bakwas kar rahi ho, pehle batao aaj ka lunch kya bana hai?",
+      "at": 1795933826.574
+    },
+    {
+      "speaker": "agent",
+      "text": "Ha ha, yeh toh mujhe bilkul nahi pata! Mohit ji, bas ek sawaal hai mere paas, ek December tak EMI pay kar paenge?",
+      "at": 1795933826.586,
+      "latency": {
+        "llm_node_ttft": 1.069
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum logon ko sirf apna kaam hota hai! Humein toh aaj ki party ki taiyari karni hai.",
+      "at": 1795933830.432
+    },
+    {
+      "speaker": "agent",
+      "text": "Party ki taiyari ke beech mein disturb kiya, maafi chahti hoon! Bas haan ya na bata dijiye, ek December tak payment ho jayegi?",
+      "at": 1795933830.444,
+      "latency": {
+        "llm_node_ttft": 0.947
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, party ki baat chhodo, pehle batao aaj ka match kaun jeetega?",
+      "at": 1795933834.043
+    },
+    {
+      "speaker": "agent",
+      "text": "Yeh toh mujhe nahi pata! Mohit ji, kya ek December tak payment ho sakti hai?",
+      "at": 1795933834.055,
+      "latency": {
+        "llm_node_ttft": 1.152
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum logon ko sirf apne sawaal poochne hain! Humein toh aaj aaram karna hai, payment ki nahi sochni!",
+      "at": 1795933837.287
+    },
+    {
+      "speaker": "agent",
+      "text": "Bilkul, aaram karein! Toh kya koi aur din suit karega payment ke liye?",
+      "at": 1795933837.299,
+      "latency": {
+        "llm_node_ttft": 1.663
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, yeh sab payment-payment chhodo, pehle batao aaj ka match kaun jeetega?",
+      "at": 1795933841.436
+    },
+    {
+      "speaker": "agent",
+      "text": "Yeh toh mere bas ki baat nahi! Mohit ji, sirf yeh bata dijiye, kab tak payment kar paenge, aur main call khatam kar deti hoon.",
+      "at": 1795933841.448,
+      "latency": {
+        "llm_node_ttft": 1.107
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, tum logon ko sirf apna kaam hota hai! Humein toh aaj kuch aur hi sochna hai.",
+      "at": 1795933845.411
+    },
+    {
+      "speaker": "agent",
+      "text": "Koi baat nahi! Kya main aapko baad mein call kar sakti hoon, koi acha waqt batayein?",
+      "at": 1795933845.422,
+      "latency": {
+        "llm_node_ttft": 1.046
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, baad mein kya, abhi toh batao aaj ka match kaun jeetega?",
+      "at": 1795933849.084
+    },
+    {
+      "speaker": "agent",
+      "text": "Yeh mere liye possible nahi! Mohit ji, agar abhi baat nahi karni toh bata dijiye kab call karun, warna ek December yaad rakhiyega EMI ke liye.",
+      "at": 1795933849.099,
+      "latency": {
+        "llm_node_ttft": 1.04
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Arre, kal kaun jeetega yeh batao, payment toh chhodo!",
+      "at": 1795933853.159
+    },
+    {
+      "speaker": "agent",
+      "text": "Yeh toh mujhse nahi hoga! Chaliye, aapka Sunday acha rahe, aur ek December yaad rakhiyega. Namaste!",
+      "at": 1795933853.171,
+      "latency": {
+        "llm_node_ttft": 0.989
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000465,
+  "llm_calls": [
+    {
+      "ttft": 1.121,
+      "duration": 1.731,
+      "prompt_tokens": 6068,
+      "cached_tokens": 0,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 1.066,
+      "duration": 1.853,
+      "prompt_tokens": 6109,
+      "cached_tokens": 5696,
+      "completion_tokens": 37
+    },
+    {
+      "ttft": 1.593,
+      "duration": 1.664,
+      "prompt_tokens": 6161,
+      "cached_tokens": 6088,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.609,
+      "duration": 3.606,
+      "prompt_tokens": 6283,
+      "cached_tokens": 6143,
+      "completion_tokens": 94
+    },
+    {
+      "ttft": 1.152,
+      "duration": 2.28,
+      "prompt_tokens": 6407,
+      "cached_tokens": 6224,
+      "completion_tokens": 41
+    },
+    {
+      "ttft": 1.046,
+      "duration": 2.641,
+      "prompt_tokens": 6479,
+      "cached_tokens": 6374,
+      "completion_tokens": 52
+    },
+    {
+      "ttft": 1.643,
+      "duration": 2.698,
+      "prompt_tokens": 6574,
+      "cached_tokens": 6445,
+      "completion_tokens": 52
+    },
+    {
+      "ttft": 1.069,
+      "duration": 2.219,
+      "prompt_tokens": 6660,
+      "cached_tokens": 6528,
+      "completion_tokens": 57
+    },
+    {
+      "ttft": 1.069,
+      "duration": 1.96,
+      "prompt_tokens": 6762,
+      "cached_tokens": 6623,
+      "completion_tokens": 42
+    },
+    {
+      "ttft": 1.063,
+      "duration": 2.069,
+      "prompt_tokens": 6840,
+      "cached_tokens": 6714,
+      "completion_tokens": 47
+    },
+    {
+      "ttft": 0.94,
+      "duration": 2.045,
+      "prompt_tokens": 6926,
+      "cached_tokens": 6801,
+      "completion_tokens": 45
+    },
+    {
+      "ttft": 1.146,
+      "duration": 1.644,
+      "prompt_tokens": 7001,
+      "cached_tokens": 6884,
+      "completion_tokens": 33
+    },
+    {
+      "ttft": 1.657,
+      "duration": 2.45,
+      "prompt_tokens": 7079,
+      "cached_tokens": 6968,
+      "completion_tokens": 31
+    },
+    {
+      "ttft": 1.101,
+      "duration": 2.211,
+      "prompt_tokens": 7143,
+      "cached_tokens": 7031,
+      "completion_tokens": 51
+    },
+    {
+      "ttft": 1.04,
+      "duration": 2.044,
+      "prompt_tokens": 7233,
+      "cached_tokens": 7107,
+      "completion_tokens": 40
+    },
+    {
+      "ttft": 1.03,
+      "duration": 2.405,
+      "prompt_tokens": 7303,
+      "cached_tokens": 7191,
+      "completion_tokens": 57
+    },
+    {
+      "ttft": 0.983,
+      "duration": 2.402,
+      "prompt_tokens": 7386,
+      "cached_tokens": 7270,
+      "completion_tokens": 80
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

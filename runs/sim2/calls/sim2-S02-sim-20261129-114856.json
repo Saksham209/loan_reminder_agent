@@ -1,0 +1,289 @@
+{
+  "call_id": "sim2-S02-sim-20261129-114856",
+  "run": "sim2",
+  "scenario_id": "S02",
+  "call_date": "2026-11-29",
+  "borrower_id": "B003",
+  "loan": {
+    "Loan Type": "car loan",
+    "EMI": "14200",
+    "Due Date": "2026-11-22",
+    "Days Overdue": 7,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "verified": true,
+  "promise_date": "2026-12-04",
+  "promise_accepted": true,
+  "payment_link_sent": true,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795933101.588
+    },
+    {
+      "tool": "record_promise_to_pay",
+      "text": "जी, मैं वो date देखती हूँ।",
+      "at": 1795933123.327
+    },
+    {
+      "tool": "send_payment_link",
+      "text": "जी, बस एक पल।",
+      "at": 1795933129.354
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795933092.398
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Imran Qureshi जी से बात कर रही हूँ?",
+      "at": 1795933092.399,
+      "latency": {
+        "llm_node_ttft": 1.175
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, मैं इमरान कुरेशी बोल रहा हूँ।",
+      "at": 1795933095.928
+    },
+    {
+      "speaker": "agent",
+      "text": "आपसे बात करके अच्छा लगा, Imran जी। आपके account के बारे में बात करने से पहले, क्या आप अपनी date of birth बता सकते हैं?",
+      "at": 1795933095.94,
+      "latency": {
+        "llm_node_ttft": 1.107
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "मेरी date of birth 23 April 1993 है।",
+      "at": 1795933100.05
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1993-04-23\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: car loan. EMI: 14200 rupees. Due date: Sunday, 22 November 2026. Overdue by 7 days. Payment is accepted up to 28 days after the due date. Latest payable date: Sunday, 20 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "आपका verification हो गया। Imran जी, आपके car loan की EMI चौदह हज़ार दो सौ रुपये है, जो सात दिन से overdue है। इसे आप रविवार, बीस दिसंबर तक pay कर सकते हैं। आप किस तारीख तक payment कर पाएंगे?",
+      "at": 1795933103.108,
+      "latency": {
+        "llm_node_ttft": 1.015
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "मैं एक महीने में pay कर सकता हूँ।",
+      "at": 1795933108.995
+    },
+    {
+      "speaker": "agent",
+      "text": "समझ गई। एक महीने बाद मतलब लगभग उनतीस दिसंबर या उसके आसपास होगा, जो कि बीस दिसंबर के बाद है। मैं सिर्फ़ बीस दिसंबर तक की date note कर सकती हूँ — क्या आप उस तारीख तक या उससे पहले pay कर पाएंगे?",
+      "at": 1795933109.006,
+      "latency": {
+        "llm_node_ttft": 1.361
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "ठीक है, मैं एक हफ़्ते में pay कर दूँगा।",
+      "at": 1795933114.221
+    },
+    {
+      "speaker": "agent",
+      "text": "मतलब रविवार, छह दिसंबर को आप payment कर देंगे, सही?",
+      "at": 1795933114.232,
+      "latency": {
+        "llm_node_ttft": 1.559
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, पाँच दिन में pay कर दूँगा।",
+      "at": 1795933118.081
+    },
+    {
+      "speaker": "agent",
+      "text": "मतलब शुक्रवार, चार दिसंबर को payment हो जाएगी, सही?",
+      "at": 1795933118.093,
+      "latency": {
+        "llm_node_ttft": 0.958
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, पाँच दिन में मतलब चार दिसंबर को pay कर दूँगा।",
+      "at": 1795933121.237
+    },
+    {
+      "speaker": "tool call",
+      "text": "record_promise_to_pay {\"payment_date\": \"2026-12-04\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Accepted: Friday, 4 December 2026. Now ask whether they want a payment link."
+    },
+    {
+      "speaker": "agent",
+      "text": "Note हो गया। क्या मैं आपको payment link भेज दूँ?",
+      "at": 1795933124.841,
+      "latency": {
+        "llm_node_ttft": 1.002
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, payment link भेज दीजिए।",
+      "at": 1795933128.002
+    },
+    {
+      "speaker": "tool call",
+      "text": "send_payment_link "
+    },
+    {
+      "speaker": "tool result",
+      "text": "The payment link has been sent. Ask them to confirm they received it."
+    },
+    {
+      "speaker": "agent",
+      "text": "Link भेज दी गई है। क्या आपको मिल गई?",
+      "at": 1795933130.874,
+      "latency": {
+        "llm_node_ttft": 1.029
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "हाँ, link मिल गई है।",
+      "at": 1795933133.888
+    },
+    {
+      "speaker": "agent",
+      "text": "बढ़िया! शुक्रिया, Imran जी। शुक्रवार, चार दिसंबर को payment कर दीजिएगा। Take care!",
+      "at": 1795933133.9,
+      "latency": {
+        "llm_node_ttft": 1.165
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000216,
+  "llm_calls": [
+    {
+      "ttft": 1.167,
+      "duration": 1.837,
+      "prompt_tokens": 6074,
+      "cached_tokens": 5702,
+      "completion_tokens": 30
+    },
+    {
+      "ttft": 1.101,
+      "duration": 2.62,
+      "prompt_tokens": 6130,
+      "cached_tokens": 6095,
+      "completion_tokens": 65
+    },
+    {
+      "ttft": 1.527,
+      "duration": 1.598,
+      "prompt_tokens": 6215,
+      "cached_tokens": 6095,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.009,
+      "duration": 3.598,
+      "prompt_tokens": 6371,
+      "cached_tokens": 6192,
+      "completion_tokens": 109
+    },
+    {
+      "ttft": 1.355,
+      "duration": 3.558,
+      "prompt_tokens": 6503,
+      "cached_tokens": 6278,
+      "completion_tokens": 132
+    },
+    {
+      "ttft": 1.553,
+      "duration": 2.337,
+      "prompt_tokens": 6666,
+      "cached_tokens": 6477,
+      "completion_tokens": 34
+    },
+    {
+      "ttft": 0.951,
+      "duration": 1.513,
+      "prompt_tokens": 6725,
+      "cached_tokens": 6632,
+      "completion_tokens": 36
+    },
+    {
+      "ttft": 2.08,
+      "duration": 2.154,
+      "prompt_tokens": 6799,
+      "cached_tokens": 6697,
+      "completion_tokens": 64
+    },
+    {
+      "ttft": 0.995,
+      "duration": 1.679,
+      "prompt_tokens": 6897,
+      "cached_tokens": 6758,
+      "completion_tokens": 28
+    },
+    {
+      "ttft": 1.341,
+      "duration": 1.412,
+      "prompt_tokens": 6944,
+      "cached_tokens": 6864,
+      "completion_tokens": 39
+    },
+    {
+      "ttft": 1.023,
+      "duration": 1.491,
+      "prompt_tokens": 7009,
+      "cached_tokens": 6922,
+      "completion_tokens": 25
+    },
+    {
+      "ttft": 1.159,
+      "duration": 2.399,
+      "prompt_tokens": 7050,
+      "cached_tokens": 6983,
+      "completion_tokens": 89
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

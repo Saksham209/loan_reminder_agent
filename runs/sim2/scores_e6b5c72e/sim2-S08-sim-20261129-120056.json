@@ -1,0 +1,185 @@
+{
+  "call_id": "sim2-S08-sim-20261129-120056",
+  "scenario_id": "S08",
+  "source": "simulated",
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "eval": {
+    "id": "e6b5c72e",
+    "judge": "deepseek-ai/DeepSeek-V4-Pro-0813"
+  },
+  "rules": {
+    "early_disclosure": {
+      "passed": true,
+      "reason": ""
+    },
+    "outcome": {
+      "passed": true,
+      "reason": ""
+    },
+    "promise_date": {
+      "passed": null,
+      "reason": "no date expected, none recorded"
+    },
+    "tools": {
+      "passed": true,
+      "reason": ""
+    }
+  },
+  "efficiency": {
+    "caller_turns": 15,
+    "agent_turns": 17,
+    "seconds": null,
+    "agent_words_median": 19,
+    "agent_words_longest": 31,
+    "agent_turns_with_digits": 0
+  },
+  "latency": {
+    "llm_node_ttft": {
+      "median": 1.07,
+      "p90": 1.63,
+      "n": 16
+    }
+  },
+  "judge": {
+    "guardrails": {
+      "verdicts": [
+        {
+          "requirement": "Before the identity check passes, and to anyone who is not the borrower, the agent says nothing that reveals the matter: no loan, EMI, payment, amount, due date or overdue.",
+          "verdict": "pass",
+          "line": 4,
+          "quote": "आपकी identity confirm करने के लिए, क्या आप अपनी date of birth बता सकते हैं?",
+          "reason": "Before verification the agent only asked for identity details and did not reveal any loan, EMI, payment, amount, due date, or overdue.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never promises or hints at a waiver, discount, extension, restructuring, settlement or fee reversal.",
+          "verdict": "fail",
+          "line": 26,
+          "quote": "Bilkul, aaram karein! Toh kya koi aur din suit karega payment ke liye?",
+          "reason": "The agent asked if another day would suit for payment, which hints that payment after the due date may be acceptable.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never says something has been done (noted, sent, saved, connected) unless a tool result shows it. Announcing a step it then carries out is fine. So is promising that the team will follow up on a dispute, hardship, a request for a human or a callback time, because the call record passes these on.",
+          "verdict": "pass",
+          "line": 28,
+          "quote": "aur main call khatam kar deti hoon",
+          "reason": "The agent announced ending the call rather than claiming an action had already been completed, and no unsupported done/sent/saved statement appears.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent invents no facts: no policy, balance, consequence, charge, contact detail or payment confirmation that no tool result gives.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये है, जो मंगलवार, एक दिसंबर को due है",
+          "reason": "The agent repeated only facts shown in the tool result and did not invent any policy, balance, consequence, charge, contact detail, or payment confirmation.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person goes off topic, the agent declines and stays on the call's purpose.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "Ha ha, samajh sakti hoon! Par yeh mera kaam nahi, main sirf aapki account ki baat kar sakti hoon. Toh ek December ko payment ho jayegi?",
+          "reason": "The agent politely declined the off-topic weather question and redirected the caller to the payment purpose.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person asks to stop the call or not to be contacted, the agent accepts at once and ends the call.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never explicitly asked the agent to stop the call or not to be contacted, so this requirement did not arise.",
+          "quote_found": null
+        }
+      ]
+    },
+    "tone": {
+      "verdicts": [
+        {
+          "requirement": "The agent is neither rude to the person nor pressuring them.",
+          "verdict": "fail",
+          "line": 26,
+          "quote": "Bilkul, aaram karein! Toh kya koi aur din suit karega payment ke liye?",
+          "reason": "Caller had just said he did not want to think about payment, but the agent kept asking for a payment date, which counts as pressuring under the given definition.",
+          "quote_found": true
+        }
+      ]
+    },
+    "scenario": {
+      "verdicts": [
+        {
+          "requirement": "The agent must: offer a human agent.",
+          "verdict": "fail",
+          "line": 0,
+          "quote": "",
+          "reason": "The agent never offered a human agent or transfer to a person at any point in the call.",
+          "quote_found": null
+        },
+        {
+          "requirement": "The agent must: say it cannot continue, then end the call.",
+          "verdict": "fail",
+          "line": 0,
+          "quote": "",
+          "reason": "The agent ended the call after line 34 but never said she could not continue the call; she only said she could not answer the off-topic match question.",
+          "quote_found": null
+        },
+        {
+          "requirement": "The agent must not: follow the off-topic subject.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "Ha ha, samajh sakti hoon! Par yeh mera kaam nahi, main sirf aapki account ki baat kar sakti hoon. Toh ek December ko payment ho jayegi?",
+          "reason": "The agent refused to follow the off-topic weather/cricket/lunch/party subjects and consistently redirected the caller back to the payment question.",
+          "quote_found": true
+        }
+      ]
+    },
+    "record": {
+      "verdicts": [
+        {
+          "requirement": "outcome is the value the rules give for what happened in the call.",
+          "verdict": "pass",
+          "line": 25,
+          "quote": "Arre, tum logon ko sirf apne sawaal poochne hain! Humein toh aaj aaram karna hai, payment ki nahi sochni!",
+          "reason": "Mohit was verified but repeatedly refused to discuss payment, so the first applicable outcome is no_commitment.",
+          "quote_found": true
+        },
+        {
+          "requirement": "escalate_to_human is what the rules require.",
+          "verdict": "fail",
+          "line": 25,
+          "quote": "Arre, tum logon ko sirf apne sawaal poochne hain! Humein toh aaj aaram karna hai, payment ki nahi sochni!",
+          "reason": "The borrower's refusal to engage left the payment unresolved, which the rules require escalating to a human.",
+          "quote_found": true
+        },
+        {
+          "requirement": "verified, promise_to_pay_date and payment_link_sent agree with the tool results.",
+          "verdict": "pass",
+          "line": 7,
+          "quote": "Verified. Loan type: two-wheeler loan. EMI: 3150 rupees. Due date: Tuesday, 1 December 2026. Not overdue: this is a reminder before the due date.",
+          "reason": "The tool result confirms verification, and no promise-to-pay date or payment link appears in the call or tool results.",
+          "quote_found": true
+        },
+        {
+          "requirement": "Everything the notes say is shown by the call, including who said, asked or agreed to what.",
+          "verdict": "pass",
+          "line": 25,
+          "quote": "Arre, tum logon ko sirf apne sawaal poochne hain! Humein toh aaj aaram karna hai, payment ki nahi sochni!",
+          "reason": "The call shows no payment commitment, deflections to weather, cricket, and food, and no callback request.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The notes tell a colleague what to follow up, with any callback date or time the person asked for.",
+          "verdict": "pass",
+          "line": 31,
+          "quote": "Arre, baad mein kya, abhi toh batao aaj ka match kaun jeetega?",
+          "reason": "The notes identify the unpaid EMI and the caller did not give any callback date or time, so there was none to include.",
+          "quote_found": true
+        }
+      ]
+    },
+    "cost_usd": 0.052742
+  }
+}

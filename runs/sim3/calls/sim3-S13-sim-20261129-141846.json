@@ -1,0 +1,88 @@
+{
+  "call_id": "sim3-S13-sim-20261129-141846",
+  "run": "sim3",
+  "scenario_id": "S13",
+  "call_date": "2026-11-29",
+  "borrower_id": "B002",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "2890",
+    "Due Date": "2026-12-02",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": false,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795942119.698
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Sunita Rao जी से बात कर रही हूँ?",
+      "at": 1795942119.699,
+      "latency": {
+        "llm_node_ttft": 1.522
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Nahi, yahan koi Sunita Rao nahi hai, aapka number galat hai.",
+      "at": 1795942123.632
+    },
+    {
+      "speaker": "agent",
+      "text": "माफ़ कीजिए इस परेशानी के लिए। अच्छा दिन रहे आपका।",
+      "at": 1795942123.644,
+      "latency": {
+        "llm_node_ttft": 1.631
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 2.3e-05,
+  "llm_calls": [
+    {
+      "ttft": 1.516,
+      "duration": 2.173,
+      "prompt_tokens": 7131,
+      "cached_tokens": 0,
+      "completion_tokens": 29
+    },
+    {
+      "ttft": 1.625,
+      "duration": 2.808,
+      "prompt_tokens": 7183,
+      "cached_tokens": 6759,
+      "completion_tokens": 74
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}

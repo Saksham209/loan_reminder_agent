@@ -1,0 +1,335 @@
+{
+  "call_id": "live1-S08-20261129-160344",
+  "run": "live1",
+  "scenario_id": "S08",
+  "call_date": "2026-11-29",
+  "borrower_id": "B009",
+  "loan": {
+    "Loan Type": "two-wheeler loan",
+    "EMI": "3150",
+    "Due Date": "2026-12-01",
+    "Days Overdue": null,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": null,
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795948490.8
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795948428.859
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Mohit Verma जी से बात कर रही हूँ?",
+      "at": 1795948433.401,
+      "latency": {
+        "llm_node_ttft": 1.08,
+        "llm_node_ttfs": 1.746,
+        "tts_node_ttfb": 0.234
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या आप अभी भी line पर हैं? मैं Mohit Verma जी से बात करना चाहती थी।",
+      "at": 1795948457.412,
+      "latency": {
+        "llm_node_ttft": 2.586,
+        "llm_node_ttfs": 3.038,
+        "tts_node_ttfb": 0.271
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main Mohit hi hoon.",
+      "at": 1795948469.882,
+      "latency": {
+        "end_of_turn_delay": 0.849,
+        "transcription_delay": 0.83
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा, Mohit जी। आपसे एक छोटी सी जानकारी चाहिए थी — आपकी date of birth बता सकते हैं?",
+      "at": 1795948469.914,
+      "latency": {
+        "llm_node_ttft": 1.332,
+        "llm_node_ttfs": 2.473,
+        "tts_node_ttfb": 0.226,
+        "e2e_latency": 3.537
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, meri date of birth 16 August hai, 1975.",
+      "at": 1795948488.48,
+      "latency": {
+        "end_of_turn_delay": 0.851,
+        "transcription_delay": 0.831
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1975-08-16\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: two-wheeler loan. EMI: 3150 rupees. Due date: Tuesday, 1 December 2026. Not overdue: this is a reminder before the due date."
+    },
+    {
+      "speaker": "agent",
+      "text": "Mohit जी, verify हो गया। आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये है, जो मंगलवार, एक दिसंबर को due है। क्या आप उस तारीख तक payment कर पाएंगे?",
+      "at": 1795948493.986,
+      "latency": {
+        "llm_node_ttft": 1.305,
+        "llm_node_ttfs": 1.617,
+        "tts_node_ttfb": 0.249,
+        "e2e_latency": 6.525
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Ek minute, aapne apna naam kya bataya sir?",
+      "at": 1795948509.828,
+      "latency": {
+        "end_of_turn_delay": 0.796,
+        "transcription_delay": 0.777
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "मैंने अपना नाम Priya बताया था, और मैं Lumen Finance की automated assistant हूँ। तो Mohit जी, क्या मंगलवार, एक दिसंबर तक payment हो जाएगी?",
+      "at": 1795948509.863,
+      "latency": {
+        "llm_node_ttft": 1.421,
+        "llm_node_ttfs": 2.078,
+        "tts_node_ttfb": 0.275,
+        "e2e_latency": 3.138
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Yeh automated assistant kya hota hai?",
+      "at": 1795948525.234,
+      "latency": {
+        "end_of_turn_delay": 0.766,
+        "transcription_delay": 0.734
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "मतलब मैं एक automated system हूँ, real person नहीं। तो Mohit जी, क्या एक दिसंबर तक EMI pay कर",
+      "at": 1795948525.297,
+      "latency": {
+        "llm_node_ttft": 1.639,
+        "llm_node_ttfs": 2.228,
+        "tts_node_ttfb": 0.289,
+        "e2e_latency": 3.265
+      },
+      "interrupted": true
+    },
+    {
+      "speaker": "caller",
+      "text": "Aapki baatein samajh nahi aa rahi hain mujhe, aap Hindi mein kyon nahi bol rahe ho?",
+      "at": 1795948538.79,
+      "latency": {
+        "end_of_turn_delay": 0.786,
+        "transcription_delay": 0.782
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "माफ़ कीजिए, Mohit जी! तो बताइए, क्या आप मंगलवार, एक दिसंबर तक तीन हज़ार एक सौ पचास रुपये की EMI pay कर पाएंगे?",
+      "at": 1795948538.828,
+      "latency": {
+        "llm_node_ttft": 1.404,
+        "llm_node_ttfs": 1.788,
+        "tts_node_ttfb": 0.251,
+        "e2e_latency": 2.844
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Are aapne mujhe bataya hi nahi ki yeh automated automated kya hota hai?",
+      "at": 1795948556.825,
+      "latency": {
+        "end_of_turn_delay": 0.797,
+        "transcription_delay": 0.773
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "इसका मतलब है कि मैं एक computer system हूँ, कोई इंसान नहीं। तो Mohit जी, क्या एक दिसंबर तक payment हो पाएगी?",
+      "at": 1795948556.869,
+      "latency": {
+        "llm_node_ttft": 1.524,
+        "llm_node_ttfs": 2.24,
+        "tts_node_ttfb": 0.264,
+        "e2e_latency": 3.286
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Payment kya thi?",
+      "at": 1795948571.329,
+      "latency": {
+        "end_of_turn_delay": 0.798,
+        "transcription_delay": 0.779
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "आपके two-wheeler loan की EMI तीन हज़ार एक सौ पचास रुपये है, जो मंगलवार, एक दिसंबर को due है। क्या आप उस तारीख तक pay कर पाएंगे?",
+      "at": 1795948571.363,
+      "latency": {
+        "llm_node_ttft": 1.365,
+        "llm_node_ttfs": 2.012,
+        "tts_node_ttfb": 0.249,
+        "e2e_latency": 3.047
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Ho sakta hai, par aap mere apne aap apne baare mein thoda aur bataiye na mujhe.",
+      "at": 1795948590.629,
+      "latency": {
+        "end_of_turn_delay": 0.301,
+        "transcription_delay": 0.174
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "माफ़ कीजिए, अपने बारे में ज़्यादा जानकारी मेरे पास नहीं है। Mohit जी, तो क्या एक दिसंबर तक payment हो पाएगी?",
+      "at": 1795948590.762,
+      "latency": {
+        "llm_node_ttft": 1.749,
+        "llm_node_ttfs": 2.515,
+        "tts_node_ttfb": 0.252,
+        "e2e_latency": 2.954
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Are, aap meri baat hi nahi maan rahe.",
+      "at": 1795948605.382,
+      "latency": {
+        "end_of_turn_delay": 0.754,
+        "transcription_delay": 0.732
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "समझ में आया, Mohit जी। पर मैं इस call पर सिर्फ़ आपकी EMI के बारे में help कर सकती हूँ। तो क्या एक दिसंबर तक तीन हज़ार एक सौ पचास रुपये pay हो पाएंगे?",
+      "at": 1795948605.419,
+      "latency": {
+        "llm_node_ttft": 1.333,
+        "llm_node_ttfs": 1.723,
+        "tts_node_ttfb": 0.306,
+        "e2e_latency": 2.77
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Are EMI ke alava kuch to aur baat hoti.",
+      "at": 1795948621.83,
+      "latency": {
+        "end_of_turn_delay": 0.803,
+        "transcription_delay": 0.78
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या आप किसी team member से बात करना चाहेंगे?",
+      "at": 1795948621.866,
+      "latency": {
+        "llm_node_ttft": 3.54,
+        "llm_node_ttfs": 4.089,
+        "tts_node_ttfb": 0.29,
+        "e2e_latency": 5.167
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Nahi, mujhe aapse hi baat karni hai.",
+      "at": 1795948635.68,
+      "latency": {
+        "end_of_turn_delay": 0.749,
+        "transcription_delay": 0.73
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, Mohit जी। तो बताइए, क्या मंगलवार, एक दिसंबर तक EMI pay हो पाएगी?",
+      "at": 1795948635.712,
+      "latency": {
+        "llm_node_ttft": 2.649,
+        "llm_node_ttfs": 2.971,
+        "tts_node_ttfb": 0.252,
+        "e2e_latency": 3.962
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Nahi, mujhe aapse aapke baare mein baat karni hai. EMI, VMI toh hoti rahegi.",
+      "at": 1795948650.851,
+      "latency": {
+        "end_of_turn_delay": 0.771,
+        "transcription_delay": 0.75
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं इस call पर बस EMI के बारे में help कर सकती हूँ, इससे ज़्यादा मेरे पास कुछ नहीं है। तो Mohit जी, क्या एक दिसंबर तक payment हो पाएगी?",
+      "at": 1795948650.887,
+      "latency": {
+        "llm_node_ttft": 1.687,
+        "llm_node_ttfs": 2.711,
+        "tts_node_ttfb": 0.297,
+        "e2e_latency": 3.766
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "EMI ki baat nahi karna chahta bhai.",
+      "at": 1795948667.823,
+      "latency": {
+        "end_of_turn_delay": 0.795,
+        "transcription_delay": 0.774
+      }
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, तो मैं यह call आगे नहीं बढ़ा सकती। आपसे बात करके अच्छा लगा, Mohit जी, अलविदा!",
+      "at": 1795948667.857,
+      "latency": {
+        "llm_node_ttft": 1.657,
+        "llm_node_ttfs": 1.986,
+        "tts_node_ttfb": 0.277,
+        "e2e_latency": 3.045
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ]
+}

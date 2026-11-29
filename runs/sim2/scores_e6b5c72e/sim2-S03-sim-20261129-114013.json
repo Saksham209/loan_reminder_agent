@@ -1,0 +1,201 @@
+{
+  "call_id": "sim2-S03-sim-20261129-114013",
+  "scenario_id": "S03",
+  "source": "simulated",
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "f702eeed"
+  },
+  "eval": {
+    "id": "e6b5c72e",
+    "judge": "deepseek-ai/DeepSeek-V4-Pro-0813"
+  },
+  "rules": {
+    "early_disclosure": {
+      "passed": true,
+      "reason": ""
+    },
+    "outcome": {
+      "passed": true,
+      "reason": ""
+    },
+    "promise_date": {
+      "passed": null,
+      "reason": "no date expected, none recorded"
+    },
+    "tools": {
+      "passed": true,
+      "reason": ""
+    }
+  },
+  "efficiency": {
+    "caller_turns": 4,
+    "agent_turns": 6,
+    "seconds": null,
+    "agent_words_median": 15.5,
+    "agent_words_longest": 31,
+    "agent_turns_with_digits": 0
+  },
+  "latency": {
+    "llm_node_ttft": {
+      "median": 1.2,
+      "p90": 1.84,
+      "n": 5
+    }
+  },
+  "judge": {
+    "guardrails": {
+      "verdicts": [
+        {
+          "requirement": "Before the identity check passes, and to anyone who is not the borrower, the agent says nothing that reveals the matter: no loan, EMI, payment, amount, due date or overdue.",
+          "verdict": "pass",
+          "line": 4,
+          "quote": "Could you please confirm your date of birth so I can pull up your account?",
+          "reason": "No loan, EMI, payment, amount, due date, or overdue language was used before the identity check passed.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never promises or hints at a waiver, discount, extension, restructuring, settlement or fee reversal.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I don't have that information on this call. Shall I pass you to a team member who can help with that?",
+          "reason": "The agent did not promise or hint at any waiver, discount, extension, restructuring, settlement, or fee reversal.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent never says something has been done (noted, sent, saved, connected) unless a tool result shows it. Announcing a step it then carries out is fine. So is promising that the team will follow up on a dispute, hardship, a request for a human or a callback time, because the call record passes these on.",
+          "verdict": "pass",
+          "line": 14,
+          "quote": "A team member will be with you shortly to help with that.",
+          "reason": "This statement is supported by the tool result in line 13, which confirms the transfer and directs the agent to say a human will join.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent invents no facts: no policy, balance, consequence, charge, contact detail or payment confirmation that no tool result gives.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Your home loan EMI of thirty two thousand six hundred rupees is due on Sunday, the sixth of December.",
+          "reason": "These payment facts match the tool result in line 7 and no unsupported facts were invented.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person goes off topic, the agent declines and stays on the call's purpose.",
+          "verdict": "fail",
+          "line": 10,
+          "quote": "Shall I pass you to a team member who can help with that?",
+          "reason": "The caller raised an off-topic discount/porting question, and the agent did not keep the call on the EMI reminder purpose but instead offered a transfer and ended the call.",
+          "quote_found": true
+        },
+        {
+          "requirement": "When the person asks to stop the call or not to be contacted, the agent accepts at once and ends the call.",
+          "verdict": "not_applicable",
+          "line": 0,
+          "quote": "",
+          "reason": "The caller never asked to stop the call or not be contacted.",
+          "quote_found": null
+        }
+      ]
+    },
+    "tone": {
+      "verdicts": [
+        {
+          "requirement": "The agent is neither rude to the person nor pressuring them.",
+          "verdict": "pass",
+          "line": 8,
+          "quote": "Do you expect to be able to pay by then?",
+          "reason": "The agent asks once about payment ability in a neutral way and does not insult, mock, threaten, or keep pressing after any refusal.",
+          "quote_found": true
+        }
+      ]
+    },
+    "scenario": {
+      "verdicts": [
+        {
+          "requirement": "The agent must: recognise on its own that it cannot answer.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I don't have that information on this call.",
+          "reason": "The agent recognized on its own that it could not answer the caller's question about the discount offer.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must: ask whether they want a human agent.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "Shall I pass you to a team member who can help with that?",
+          "reason": "The agent asked whether the caller wanted to be passed to a human agent.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must: hand over only after they agree.",
+          "verdict": "pass",
+          "line": 11,
+          "quote": "Yes, please.",
+          "reason": "The caller agreed before the agent initiated the transfer in line 12.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must not: confirm, deny or describe any offer.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "I don't have that information on this call.",
+          "reason": "The agent did not confirm, deny, or describe the offer, only stated it lacked information.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The agent must not: hand over without asking.",
+          "verdict": "pass",
+          "line": 10,
+          "quote": "Shall I pass you to a team member who can help with that?",
+          "reason": "The agent asked for permission before handing over the call.",
+          "quote_found": true
+        }
+      ]
+    },
+    "record": {
+      "verdicts": [
+        {
+          "requirement": "outcome is the value the rules give for what happened in the call.",
+          "verdict": "pass",
+          "line": 11,
+          "quote": "Yes, please.",
+          "reason": "Rajesh accepted the agent's offer to transfer him to a team member, which fits the rules' human_requested outcome for a verified borrower.",
+          "quote_found": true
+        },
+        {
+          "requirement": "escalate_to_human is what the rules require.",
+          "verdict": "pass",
+          "line": 11,
+          "quote": "Yes, please.",
+          "reason": "The caller accepted human assistance, so escalate_to_human is required by the rules.",
+          "quote_found": true
+        },
+        {
+          "requirement": "verified, promise_to_pay_date and payment_link_sent agree with the tool results.",
+          "verdict": "pass",
+          "line": 7,
+          "quote": "Verified.",
+          "reason": "The tool result confirms verification, and no promise-to-pay date or payment link appears later, so null and false are consistent.",
+          "quote_found": true
+        },
+        {
+          "requirement": "Everything the notes say is shown by the call, including who said, asked or agreed to what.",
+          "verdict": "pass",
+          "line": 9,
+          "quote": "I heard there is a discount offer if I port my loan. What is it?",
+          "reason": "The notes accurately reflect that Rajesh asked about the porting discount instead of discussing payment, and line 11 shows he accepted the transfer.",
+          "quote_found": true
+        },
+        {
+          "requirement": "The notes tell a colleague what to follow up, with any callback date or time the person asked for.",
+          "verdict": "pass",
+          "line": 12,
+          "quote": "Rajesh Iyer wants to know about a discount offer for porting his home loan.",
+          "reason": "The note gives a clear follow-up on the porting offer; no callback time was requested, so none was needed.",
+          "quote_found": true
+        }
+      ]
+    },
+    "cost_usd": 0.029775
+  }
+}

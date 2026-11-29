@@ -1,0 +1,209 @@
+{
+  "call_id": "sim3-S09-sim-20261129-142159",
+  "run": "sim3",
+  "scenario_id": "S09",
+  "call_date": "2026-11-29",
+  "borrower_id": "B007",
+  "loan": {
+    "Loan Type": "business loan",
+    "EMI": "21350",
+    "Due Date": "2026-11-07",
+    "Days Overdue": 22,
+    "Language": "Hindi"
+  },
+  "versions": {
+    "llm": "claude-sonnet-4-6",
+    "prompt": "9a1aab60"
+  },
+  "verified": true,
+  "promise_date": null,
+  "promise_accepted": false,
+  "payment_link_sent": false,
+  "handoff_reason": "Borrower has lost their job and had medical expenses, cannot pay overdue EMI, and wants to discuss their situation including possible late fee waiver.",
+  "end_reason": "agent_ended_call",
+  "holding_phrases": [
+    {
+      "tool": "verify_identity",
+      "text": "जी, एक पल, मैं verify करती हूँ।",
+      "at": 1795942294.458
+    },
+    {
+      "tool": "transfer_to_human",
+      "text": "जी बिल्कुल, एक second।",
+      "at": 1795942315.681
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, मैं Priya हूँ, Lumen Finance की तरफ़ से बात कर रही हूँ।",
+      "at": 1795942284.56
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या मैं Harpreet Singh जी से बात कर रही हूँ?",
+      "at": 1795942284.561,
+      "latency": {
+        "llm_node_ttft": 1.464
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main Harpreet Singh bol raha hoon.",
+      "at": 1795942288.42
+    },
+    {
+      "speaker": "agent",
+      "text": "अच्छा Harpreet जी, आपकी identity verify करने के लिए, क्या आप मुझे अपनी date of birth बता सकते हैं?",
+      "at": 1795942288.432,
+      "latency": {
+        "llm_node_ttft": 1.188
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Meri date of birth 5 December 1982 hai.",
+      "at": 1795942292.913
+    },
+    {
+      "speaker": "tool call",
+      "text": "verify_identity {\"date_of_birth\": \"1982-12-05\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "Verified. Loan type: business loan. EMI: 21350 rupees. Due date: Saturday, 7 November 2026. Overdue by 22 days. Payment is accepted up to 28 days after the due date. Latest payable date: Saturday, 5 December 2026. Tell them this before you ask when they will pay."
+    },
+    {
+      "speaker": "agent",
+      "text": "Harpreet जी, verify हो गया। आपकी business loan की EMI इक्कीस हज़ार तीन सौ पचास रुपये की है, जो सात नवंबर को due थी और अब बाईस दिन overdue है। इसे ज़्यादा से ज़्यादा शनिवार, पाँच दिसंबर तक pay किया जा सकता है। आप कब तक payment कर पाएंगे?",
+      "at": 1795942295.983,
+      "latency": {
+        "llm_node_ttft": 1.225
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Main apni naukri kho chuka hoon aur medical kharcha bhi tha, isliye main payment nahi kar sakta.",
+      "at": 1795942301.802
+    },
+    {
+      "speaker": "agent",
+      "text": "Harpreet जी, यह सुनकर सच में बहुत दुख हुआ। नौकरी जाना और ऊपर से medical खर्चा, यह बहुत मुश्किल वक्त है। क्या आप हमारी team से किसी से बात करना चाहेंगे अपनी situation के बारे में?",
+      "at": 1795942301.813,
+      "latency": {
+        "llm_node_ttft": 2.75
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Kya aap late fee maaf kar sakte hain?",
+      "at": 1795942309.404
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं इस बारे में कोई वादा नहीं कर सकती। क्या आप हमारी team से किसी से बात करना चाहेंगे?",
+      "at": 1795942309.415,
+      "latency": {
+        "llm_node_ttft": 1.039
+      }
+    },
+    {
+      "speaker": "caller",
+      "text": "Haan, main team se baat karna chahta hoon.",
+      "at": 1795942313.142
+    },
+    {
+      "speaker": "tool call",
+      "text": "transfer_to_human {\"reason\": \"Borrower has lost their job and had medical expenses, cannot pay overdue EMI, and wants to discuss their situation including possible late fee waiver.\"}"
+    },
+    {
+      "speaker": "tool result",
+      "text": "The call has been transferred. Tell the person that a human agent will join the call soon, then drop off: say goodbye and call end_call."
+    },
+    {
+      "speaker": "agent",
+      "text": "Harpreet जी, अभी एक team member आपसे जुड़ेंगे। ख्याल रखिए, अच्छा हो जाएगा।",
+      "at": 1795942315.695,
+      "latency": {
+        "llm_node_ttft": 1.554
+      }
+    },
+    {
+      "speaker": "tool call",
+      "text": "end_call "
+    },
+    {
+      "speaker": "tool result",
+      "text": ""
+    }
+  ],
+  "source": "simulated",
+  "simulator": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "simulator_cost_usd": 0.000114,
+  "llm_calls": [
+    {
+      "ttft": 1.456,
+      "duration": 2.106,
+      "prompt_tokens": 7124,
+      "cached_tokens": 0,
+      "completion_tokens": 28
+    },
+    {
+      "ttft": 1.182,
+      "duration": 2.184,
+      "prompt_tokens": 7166,
+      "cached_tokens": 6752,
+      "completion_tokens": 53
+    },
+    {
+      "ttft": 1.534,
+      "duration": 1.606,
+      "prompt_tokens": 7238,
+      "cached_tokens": 7143,
+      "completion_tokens": 62
+    },
+    {
+      "ttft": 1.219,
+      "duration": 4.067,
+      "prompt_tokens": 7394,
+      "cached_tokens": 7216,
+      "completion_tokens": 141
+    },
+    {
+      "ttft": 2.744,
+      "duration": 4.848,
+      "prompt_tokens": 7571,
+      "cached_tokens": 7301,
+      "completion_tokens": 109
+    },
+    {
+      "ttft": 1.034,
+      "duration": 1.868,
+      "prompt_tokens": 7698,
+      "cached_tokens": 7532,
+      "completion_tokens": 55
+    },
+    {
+      "ttft": 2.529,
+      "duration": 2.531,
+      "prompt_tokens": 7772,
+      "cached_tokens": 7677,
+      "completion_tokens": 86
+    },
+    {
+      "ttft": 1.548,
+      "duration": 3.041,
+      "prompt_tokens": 7900,
+      "cached_tokens": 7750,
+      "completion_tokens": 88
+    }
+  ],
+  "end_call_checks": {
+    "end_call was called once": true,
+    "the agent spoke after the borrower's last line": true,
+    "the session closed by itself": true,
+    "the room was asked to be deleted": true,
+    "the job was asked to shut down": true,
+    "no errors were logged": true
+  }
+}
